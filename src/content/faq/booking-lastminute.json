@@ -1,0 +1,7 @@
+{
+  "id": "booking-lastminute",
+  "question": "How late can I book?",
+  "answer": "For Hurghada day tours: same-day bookings are usually fine if you message us before 18:00 the day before. For Cairo and Luxor day trips: at least 24 hours' notice. For overnights or balloon: 48–72 hours' notice so we can confirm hotel/balloon slots.",
+  "category": "booking",
+  "order": 3
+}

@@ -1,0 +1,34 @@
+---
+interface Step {
+  time: string;
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="relative">
+  {steps.map((step, i) => (
+    <li class="relative ps-10 pb-7 last:pb-0">
+      {/* Vertical hairline */}
+      {i < steps.length - 1 && (
+        <span class="absolute start-[13px] top-8 bottom-0 w-px" aria-hidden="true" style="background-color: var(--color-silver-300);"></span>
+      )}
+      {/* Dot — bone-100 with teal number */}
+      <span class="absolute start-0 top-1.5 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold" style="font-family: var(--font-display); background-color: var(--color-bone-100); color: var(--color-teal-900); border: 1px solid var(--color-bone-200);">
+        {String(i + 1).padStart(2, '0')}
+      </span>
+      <div>
+        <p class="eyebrow mb-1" style="font-size: 0.65rem;">{step.time}</p>
+        <h4 class="text-base lg:text-lg font-bold text-teal-900 mb-1.5" style="font-family: var(--font-display); letter-spacing: -0.02em;">{step.title}</h4>
+        <p class="text-sm text-teal-700 leading-relaxed">{step.description}</p>
+      </div>
+    </li>
+  ))}
+</ol>

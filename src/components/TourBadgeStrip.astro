@@ -1,0 +1,40 @@
+---
+import type { Locale } from '@utils/i18n';
+import { getTranslations } from '@utils/i18n';
+
+interface Props {
+  badges: ('bestseller' | 'new' | 'small-group' | 'family-friendly' | 'wheelchair-accessible' | 'private')[];
+  locale: Locale;
+}
+
+const { badges, locale } = Astro.props;
+const t = getTranslations(locale);
+
+const labelMap: Record<Props['badges'][number], string> = {
+  bestseller: t.tours.bestseller,
+  new: t.tours.new,
+  'small-group': t.tours.smallGroup,
+  'family-friendly': t.tours.familyFriendly,
+  'wheelchair-accessible': t.tours.wheelchairAccessible,
+  private: 'Private',
+};
+
+const styleMap: Record<Props['badges'][number], string> = {
+  bestseller: 'badge-bestseller',
+  new: 'badge-new',
+  'small-group': 'bg-white/95 text-teal-900 backdrop-blur-sm',
+  'family-friendly': 'badge-trust',
+  'wheelchair-accessible': 'badge-trust',
+  private: 'bg-white/95 text-teal-900 backdrop-blur-sm',
+};
+---
+
+{badges.length > 0 && (
+  <div class="flex flex-wrap items-center gap-1.5">
+    {badges.map((badge) => (
+      <span class={`badge badge-sm shadow-sm ${styleMap[badge]}`}>
+        {labelMap[badge]}
+      </span>
+    ))}
+  </div>
+)}

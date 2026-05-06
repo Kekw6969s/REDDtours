@@ -1,0 +1,119 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BlogCard from '@components/BlogCard.astro';
+import CTABanner from '@components/CTABanner.astro';
+import { getTranslations, locales } from '@utils/i18n';
+import { getCollection } from 'astro:content';
+import type { Locale } from '@utils/i18n';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const locale = lang as Locale;
+const t = getTranslations(locale);
+
+const guides = (await getCollection('guides', (g) => !g.data.draft)).sort((a, b) =>
+  new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime(),
+);
+
+const featuredGuide = guides.find((g) => g.data.featured) ?? guides[0];
+const otherGuides = guides.filter((g) => g !== featuredGuide);
+
+const breadcrumbs = [
+  { label: t.breadcrumbs.home, href: `/${locale}/` },
+  { label: t.nav.guides },
+];
+
+const filterCategories = [
+  { key: 'all', label: t.guides.filterAll },
+  { key: 'cairo', label: t.guides.filterCairo },
+  { key: 'luxor', label: t.guides.filterLuxor },
+  { key: 'hurghada', label: t.guides.filterHurghada },
+  { key: 'practical', label: t.guides.filterPractical },
+];
+---
+
+<Layout
+  locale={locale}
+  title={t.guides.title}
+  description="Egypt travel guides from REDtour: when to visit Luxor, Cairo in one day, Hurghada vs Sharm, hot air balloon expectations, packing tips, and more."
+>
+  <section class="bg-brand-navy py-16 lg:py-20 -mt-20 lg:-mt-24 relative">
+    <div class="absolute inset-0 opacity-10">
+      <img src="/images/luxor-overnight.jpg" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-20 lg:pt-24">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="mt-4 text-4xl lg:text-5xl font-extrabold text-white mb-3">{t.guides.title}</h1>
+      <p class="text-lg text-white/80 max-w-2xl">{t.guides.subtitle}</p>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16 bg-bg-primary">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-2 mb-10">
+        {filterCategories.map((c) => (
+          <button
+            type="button"
+            data-guide-filter={c.key}
+            data-active={c.key === 'all' ? 'true' : 'false'}
+            class="px-4 py-2 rounded-full text-sm font-semibold border border-gray-200 bg-white text-text-primary transition-colors hover:border-brand-red hover:text-brand-red data-[active=true]:bg-brand-red data-[active=true]:text-white data-[active=true]:border-brand-red"
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      {featuredGuide && (
+        <div class="mb-10" data-guide-tag={featuredGuide.data.destination ?? featuredGuide.data.category}>
+          <BlogCard guide={featuredGuide} locale={locale} variant="featured" />
+        </div>
+      )}
+
+      <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {otherGuides.map((g) => {
+          const tag = g.data.destination ?? g.data.category;
+          return (
+            <div data-guide-tag={tag}>
+              <BlogCard guide={g} locale={locale} />
+            </div>
+          );
+        })}
+      </div>
+
+      <p id="guides-empty" class="hidden text-center py-12 text-text-secondary">No guides match this filter yet.</p>
+    </div>
+  </section>
+
+  <CTABanner locale={locale} />
+</Layout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-guide-filter]');
+    const items = document.querySelectorAll('[data-guide-tag]');
+    const empty = document.getElementById('guides-empty');
+
+    const apply = (filter) => {
+      let visible = 0;
+      items.forEach((el) => {
+        const tag = el.getAttribute('data-guide-tag');
+        const show = filter === 'all' || tag === filter || (filter === 'practical' && tag === 'practical');
+        el.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      empty?.classList.toggle('hidden', visible !== 0);
+    };
+
+    buttons.forEach((b) => {
+      b.addEventListener('click', () => {
+        buttons.forEach((bb) => bb.setAttribute('data-active', 'false'));
+        b.setAttribute('data-active', 'true');
+        apply(b.getAttribute('data-guide-filter') || 'all');
+      });
+    });
+  })();
+</script>

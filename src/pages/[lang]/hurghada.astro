@@ -1,0 +1,114 @@
+---
+import Layout from '@layouts/Layout.astro';
+import TourCard from '@components/TourCard.astro';
+import CTABanner from '@components/CTABanner.astro';
+import TrustStrip from '@components/TrustStrip.astro';
+import TestimonialCard from '@components/TestimonialCard.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getTranslations, locales } from '@utils/i18n';
+import { siteConfig } from '@data/site';
+import { getToursByDestination } from '@utils/tours';
+import { getAllTestimonials } from '@utils/testimonials';
+import type { Locale } from '@utils/i18n';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const locale = lang as Locale;
+const t = getTranslations(locale);
+
+const hurghadaTours = await getToursByDestination('hurghada');
+const minPrice = Math.min(...hurghadaTours.map((t) => t.price));
+const allReviews = await getAllTestimonials();
+const hurghadaReviews = allReviews
+  .filter((r) => hurghadaTours.some((tour) => tour.slug === r.tourSlug))
+  .slice(0, 3);
+
+const breadcrumbs = [
+  { label: t.breadcrumbs.home, href: `/${locale}/` },
+  { label: t.nav.hurghada },
+];
+---
+
+<Layout
+  locale={locale}
+  title={t.nav.hurghada}
+  description="Hurghada day trips: Giftun Island snorkeling, desert safari & Bedouin dinner, dolphin speedboat, parasailing. Hotel pickup, all fees, family-friendly. From €45."
+  ogImage="/images/hurghada-giftun.jpg"
+>
+  <section class="relative h-[60vh] min-h-[420px] flex items-end overflow-hidden -mt-20 lg:-mt-24">
+    <div class="absolute inset-0">
+      <img src="/images/hurghada-giftun.jpg" alt="Hurghada Red Sea" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/55 via-brand-navy/35 to-brand-navy/85"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 pb-12 w-full">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="mt-5 text-4xl md:text-5xl lg:text-7xl font-bold text-silver-100 leading-[1.02] max-w-3xl" style="font-family: var(--font-display); letter-spacing: -0.03em;">{t.nav.hurghada}</h1>
+      <p class="mt-4 text-lg text-white/85 max-w-2xl">
+        Snorkel Giftun Island, ride quad bikes through the Eastern Desert, and chase wild dolphins in the Red Sea — all the best of Hurghada's coast and dunes.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3 text-white/90">
+        <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold">
+          <svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          {hurghadaTours.length} {hurghadaTours.length === 1 ? 'tour' : 'tours'} · from €{minPrice}
+        </span>
+        <span class="text-white/70 text-sm">All include hotel pickup &amp; free cancellation</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-bg-primary">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {hurghadaTours.map((tour) => (
+          <TourCard tour={tour} locale={locale} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow mb-3">About Hurghada</p>
+      <h2 class="text-3xl lg:text-4xl font-bold text-teal-900 mb-8 leading-[1.05]" style="font-family: var(--font-display); letter-spacing: -0.02em;">Hurghada — <span class="editorial text-teal-700">coast, desert, marine life</span></h2>
+      <div class="prose-tour text-teal-900">
+        <p>Hurghada sits between two completely different worlds: the Red Sea and the Eastern Desert. Within 30 minutes of your hotel you can be snorkeling above a coral garden, riding a camel between Bedouin tents, or watching wild spinner dolphins from a speedboat. Most travelers fit two of these in over a single weekend.</p>
+        <p><strong>Giftun Island</strong> is the postcard snorkeling trip — calm water, vibrant fish, lunch on the boat, beach time. Suitable for non-swimmers and kids. <strong>Dolphin House</strong> is the deeper-water version on a faster speedboat, with wild dolphins more often than not. <strong>Desert Safari</strong> is the late-afternoon contrast: quad bikes, camels, traditional dinner, stargazing.</p>
+        <p class="bg-brand-gold-soft p-4 rounded-[var(--radius-md)] border border-brand-gold/30">
+          <strong>Looking to dive instead of snorkel?</strong> Our sister site <a href={siteConfig.diveRedUrl} target="_blank" rel="noopener noreferrer">dive-red.com</a> handles all PADI/SSI courses, fun dives, and Red Sea trips.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+      <TrustStrip locale={locale} />
+    </div>
+  </section>
+
+  {hurghadaReviews.length > 0 && (
+    <section class="py-16 bg-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="eyebrow mb-3">Hurghada travelers</p>
+            <h2 class="text-3xl lg:text-4xl font-bold text-teal-900 leading-[1.05]" style="font-family: var(--font-display); letter-spacing: -0.02em;">What <span class="editorial text-teal-700">guests say</span></h2>
+          </div>
+          <a href={`/${locale}/reviews/`} class="text-xs font-bold uppercase tracking-widest text-teal-900 hover:text-sienna-500 inline-flex items-center gap-2 transition-colors" style="font-family: var(--font-display);">
+            {t.reviews.cta} <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </a>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {hurghadaReviews.map((review) => (
+            <TestimonialCard testimonial={review} locale={locale} variant="compact" />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTABanner locale={locale} />
+</Layout>

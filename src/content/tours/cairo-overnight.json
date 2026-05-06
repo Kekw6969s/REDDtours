@@ -1,0 +1,152 @@
+{
+  "id": "cairo-overnight",
+  "name": "Cairo Overnight — Pyramids & Museum",
+  "slug": "cairo-overnight",
+  "destination": "cairo",
+  "duration": "2 Days / 1 Night",
+  "durationShort": "2d",
+  "durationHours": 36,
+  "price": 195,
+  "priceDisplay": "€195",
+  "image": "/images/cairo-overnight.jpg",
+  "description": "Take your time exploring Cairo over two full days. See the Pyramids, Egyptian Museum, Citadel, and Coptic Cairo at a relaxed pace.",
+  "longDescription": "The day-trip to Cairo from Hurghada is doable — but the Cairo overnight is, honestly, the better experience. You arrive in the city by mid-morning instead of midday, fresh instead of road-weary, and you get an entire afternoon at the Egyptian Museum without watching the clock. After dinner you can walk along the Nile, take a felucca at sunset, or just sleep early in a comfortable 4-star hotel near downtown. Day two is the Citadel, Coptic Cairo, and Khan el-Khalili, and you're back at your Hurghada hotel by evening. Two days of sightseeing for less stress than one day, and at the end you've actually seen Cairo — not just driven through it.",
+  "highlights": [
+    "Two unhurried days instead of one rushed",
+    "1 night at a 4-star hotel in Cairo (upgrade to 5-star available)",
+    "Pyramids & Egyptian Museum on day 1",
+    "Citadel, Coptic Cairo & Khan el-Khalili on day 2",
+    "All meals included (2 lunches, 1 breakfast, 1 dinner)"
+  ],
+  "includes": [
+    "Private A/C vehicle (2 days)",
+    "Expert Egyptologist guide (2 days)",
+    "1 night at 4-star hotel",
+    "All meals — 2 lunches, 1 breakfast, 1 dinner",
+    "Hotel pickup & dropoff in Hurghada",
+    "All entrance fees"
+  ],
+  "excludes": [
+    "5-star hotel upgrade (+€40/night)",
+    "Optional entry inside the Great Pyramid (€20 on-site)",
+    "Felucca ride on the Nile (optional, ~€10)",
+    "Tips for guide & driver",
+    "Travel insurance"
+  ],
+  "itinerary": [
+    {
+      "time": "Day 1 — 06:00",
+      "title": "Depart Hurghada",
+      "description": "Early morning pickup for the journey to Cairo."
+    },
+    {
+      "time": "Day 1 — 09:30",
+      "title": "Great Pyramids & Sphinx",
+      "description": "Full morning exploring the Giza plateau."
+    },
+    {
+      "time": "Day 1 — 13:00",
+      "title": "Lunch & Check-in",
+      "description": "Lunch followed by hotel check-in for rest."
+    },
+    {
+      "time": "Day 1 — 15:00",
+      "title": "Egyptian Museum",
+      "description": "Extended visit to the world-famous museum."
+    },
+    {
+      "time": "Day 1 — 19:00",
+      "title": "Dinner & Free Evening",
+      "description": "Dinner at the hotel, then free time to explore."
+    },
+    {
+      "time": "Day 2 — 09:00",
+      "title": "Saladin Citadel",
+      "description": "Morning visit to the historic Citadel."
+    },
+    {
+      "time": "Day 2 — 12:00",
+      "title": "Coptic Cairo & Bazaar",
+      "description": "Visit the Hanging Church and Khan el-Khalili."
+    },
+    {
+      "time": "Day 2 — 15:00",
+      "title": "Return to Hurghada",
+      "description": "Afternoon departure back to Hurghada."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What hotel will I stay at?",
+      "answer": "We use a rotation of carefully selected 4-star hotels in central Cairo (around Tahrir or Zamalek). Exact hotel depends on availability — we tell you the exact name once we confirm."
+    },
+    {
+      "question": "Can I upgrade to a 5-star hotel?",
+      "answer": "Yes — Marriott Mena House (with pyramid view) or Sofitel Cairo Nile El Gezirah for an additional €40 per night."
+    },
+    {
+      "question": "Is single-room supplement available?",
+      "answer": "Yes, the single supplement is €35. Otherwise the price is per person based on shared twin/double."
+    },
+    {
+      "question": "What if my flight changes after I book?",
+      "answer": "We rebook at no charge with 24h notice. Same-day changes incur the hotel's fee — usually €0–€20."
+    },
+    {
+      "question": "Is the felucca ride safe?",
+      "answer": "Yes — feluccas are traditional Nile sailboats, very safe, with a captain. Life jackets available on request."
+    },
+    {
+      "question": "Can I extend to a third day?",
+      "answer": "Absolutely. WhatsApp us and we'll quote on extending — typically €60 per extra day per person plus hotel."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/cairo-overnight.jpg",
+      "alt": "Cairo at sunset"
+    },
+    {
+      "src": "/images/cairo-pyramids.jpg",
+      "alt": "Pyramids of Giza"
+    },
+    {
+      "src": "/images/cairo-citadel.jpg",
+      "alt": "Saladin Citadel"
+    }
+  ],
+  "reviewIds": [
+    "t-uk-amelia",
+    "t-au-mark"
+  ],
+  "rating": 4.9,
+  "reviewCount": 96,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay"
+  ],
+  "badges": [
+    "family-friendly",
+    "private"
+  ],
+  "groupSizeMax": 7,
+  "languages": [
+    "English",
+    "German",
+    "Russian"
+  ],
+  "relatedSlugs": [
+    "pyramids-museum-full-day",
+    "citadel-coptic-bazaar",
+    "luxor-overnight"
+  ],
+  "seo": {
+    "metaTitle": "Cairo Overnight Tour from Hurghada — 2 Days Pyramids & Museum",
+    "metaDescription": "2-day Cairo trip from Hurghada with hotel stay. See pyramids, Egyptian Museum, Citadel, Coptic Cairo & Khan el-Khalili at a relaxed pace from €195."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "hurghada-parasailing",
+  "name": "Parasailing & Water Sports",
+  "slug": "parasailing-water-sports",
+  "destination": "hurghada",
+  "duration": "3 hours",
+  "durationShort": "3h",
+  "durationHours": 3,
+  "price": 45,
+  "priceDisplay": "€45",
+  "image": "/images/hurghada-parasailing.jpg",
+  "description": "Soar high above the Red Sea with parasailing, then enjoy banana boat rides and tube rides for an adrenaline-packed morning.",
+  "longDescription": "Three hours, three very different ways to scream above the Red Sea. The morning starts with parasailing — you're harnessed under a chute attached by a 200m line to a speedboat, and you climb to roughly 50m above the water for the kind of aerial view of the Red Sea that you only get otherwise from a plane. Solo or tandem, your choice. Then it's a banana boat (designed to flip) and a tube ride (designed to flip you off) — wholesome chaos for groups and families. By noon you're back at your hotel, salty and grinning, with the rest of the day free.",
+  "highlights": [
+    "Parasailing 50m above the Red Sea",
+    "Solo or tandem flights",
+    "Banana boat ride (it will flip)",
+    "Tube ride (you will fall off)",
+    "Half-morning format"
+  ],
+  "includes": [
+    "Parasailing flight (15 min)",
+    "Banana boat ride",
+    "Tube ride",
+    "Safety equipment & life jackets",
+    "Soft drinks",
+    "Hotel pickup & dropoff"
+  ],
+  "excludes": [
+    "Lunch",
+    "Action camera rental (€8)",
+    "Tips",
+    "Solo parasail upgrade if pre-booked tandem"
+  ],
+  "itinerary": [
+    {
+      "time": "09:00",
+      "title": "Hotel Pickup",
+      "description": "Pickup from your Hurghada hotel."
+    },
+    {
+      "time": "10:00",
+      "title": "Parasailing",
+      "description": "Soar up to 50 meters above the Red Sea for breathtaking views."
+    },
+    {
+      "time": "11:00",
+      "title": "Banana Boat & Tube Rides",
+      "description": "Fun-filled water sports with friends or family."
+    },
+    {
+      "time": "12:00",
+      "title": "Return",
+      "description": "Transfer back to your hotel."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I parasail alone?",
+      "answer": "Yes, solo and tandem flights are both available. Solo flights cost €5 more."
+    },
+    {
+      "question": "Is there a weight limit?",
+      "answer": "120 kg solo, 180 kg combined for tandem. Below 30 kg requires tandem with a parent."
+    },
+    {
+      "question": "Do I get wet?",
+      "answer": "Optional — we can dip you in the water at the end of the parasail flight, or land you back in the boat dry. Your choice."
+    },
+    {
+      "question": "Suitable for kids?",
+      "answer": "Tandem from age 8 with a parent. Solo from 14+ depending on weight."
+    },
+    {
+      "question": "Is it safe?",
+      "answer": "Yes — operators are licensed and equipment is regulary inspected. Lines are tested. Life jackets are mandatory throughout."
+    },
+    {
+      "question": "What if I'm afraid of heights?",
+      "answer": "Most people find parasailing surprisingly calm — there's no sense of falling, just floating. But if you're sure heights aren't for you, swap to tube + banana for a discount."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/hurghada-parasailing.jpg",
+      "alt": "Parasailer over Red Sea"
+    },
+    {
+      "src": "/images/hurghada-giftun.jpg",
+      "alt": "Speedboat towing parasail"
+    },
+    {
+      "src": "/images/hurghada-dolphin.jpg",
+      "alt": "Banana boat with passengers"
+    }
+  ],
+  "reviewIds": [
+    "t-pl-anna",
+    "t-se-erik"
+  ],
+  "rating": 4.7,
+  "reviewCount": 156,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna"
+  ],
+  "badges": [
+    "family-friendly"
+  ],
+  "groupSizeMax": 8,
+  "languages": [
+    "English",
+    "German",
+    "Russian"
+  ],
+  "relatedSlugs": [
+    "giftun-island-snorkeling",
+    "dolphin-house-speedboat",
+    "desert-safari-bedouin"
+  ],
+  "seo": {
+    "metaTitle": "Parasailing & Water Sports — Hurghada Half-Day",
+    "metaDescription": "Half-morning Red Sea adventure: parasailing 50m above Hurghada + banana boat + tube ride. Hotel pickup. From €45."
+  }
+}

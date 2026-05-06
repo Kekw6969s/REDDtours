@@ -1,0 +1,157 @@
+{
+  "id": "cairo-pyramids-full-day",
+  "name": "Pyramids & Egyptian Museum Full Day",
+  "slug": "pyramids-museum-full-day",
+  "destination": "cairo",
+  "duration": "Full Day — 10 hours",
+  "durationShort": "10h",
+  "durationHours": 10,
+  "price": 85,
+  "priceDisplay": "€85",
+  "image": "/images/cairo-pyramids.jpg",
+  "description": "Stand before the Great Pyramids of Giza, meet the Sphinx, and explore the treasures of the Egyptian Museum — including Tutankhamun's golden mask.",
+  "longDescription": "This is the classic Cairo day trip from Hurghada — designed so you see the pyramids, the Sphinx, the Egyptian Museum, and Khan el-Khalili in a single carefully-paced day. Your private vehicle leaves Hurghada at first light so you arrive at the Giza plateau before the heat and the crowds peak. Your Egyptologist guide stays with you the entire day, answering questions, pointing out details most visitors miss, and making sure you have time to take photos and just stand and look. Lunch is at a hand-picked local restaurant we trust — vegetarian, vegan, and gluten-free options are always available with one day's notice. The afternoon at the Egyptian Museum focuses on the highlights — Tutankhamun's golden mask, the royal mummies, and the lesser-known statues that bring the dynasties to life — without rushing. We finish in Khan el-Khalili so you have time to wander, bargain, and pick up something to take home. You're back at your Hurghada hotel by late evening, tired but with a head full of pharaohs.",
+  "highlights": [
+    "Walk between the Great Pyramids of Khufu, Khafre & Menkaure",
+    "Photo stop at the iconic Sphinx & Valley Temple",
+    "Egyptian Museum — Tutankhamun's golden mask & royal mummies",
+    "Authentic Egyptian lunch at a trusted local restaurant",
+    "Time to explore Khan el-Khalili bazaar at your own pace"
+  ],
+  "includes": [
+    "Private A/C vehicle for the day",
+    "Expert Egyptologist guide",
+    "Lunch at local restaurant (dietary requirements catered)",
+    "Hotel pickup & dropoff anywhere in Hurghada",
+    "All entrance fees to pyramids, Sphinx, museum",
+    "Bottled water throughout the day"
+  ],
+  "excludes": [
+    "Optional entry inside the Great Pyramid (€20 on-site)",
+    "Photography pass for Egyptian Museum (€6 on-site)",
+    "Personal shopping at Khan el-Khalili",
+    "Tips for guide & driver (recommended €5–€10)",
+    "Travel insurance"
+  ],
+  "itinerary": [
+    {
+      "time": "06:00",
+      "title": "Pickup from Hurghada",
+      "description": "Early morning departure in a comfortable private vehicle.",
+      "icon": "car"
+    },
+    {
+      "time": "09:30",
+      "title": "Great Pyramids of Giza",
+      "description": "Explore the Pyramids of Khufu, Khafre, and Menkaure with photo stops.",
+      "icon": "pyramid"
+    },
+    {
+      "time": "11:30",
+      "title": "The Great Sphinx",
+      "description": "Visit the iconic Sphinx and the Valley Temple.",
+      "icon": "sphinx"
+    },
+    {
+      "time": "13:00",
+      "title": "Lunch Break",
+      "description": "Authentic Egyptian lunch at a carefully selected restaurant.",
+      "icon": "utensils"
+    },
+    {
+      "time": "14:30",
+      "title": "Egyptian Museum",
+      "description": "Discover 120,000 artifacts including Tutankhamun's treasures.",
+      "icon": "museum"
+    },
+    {
+      "time": "17:00",
+      "title": "Khan el-Khalili Bazaar",
+      "description": "Wander through Cairo's historic market for souvenirs.",
+      "icon": "shop"
+    },
+    {
+      "time": "18:00",
+      "title": "Return to Hurghada",
+      "description": "Relax on the drive back with unforgettable memories.",
+      "icon": "home"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the entrance fee included?",
+      "answer": "Yes, all entrance fees to the Pyramids, Sphinx, and Egyptian Museum are included in the price."
+    },
+    {
+      "question": "Can I go inside the Great Pyramid?",
+      "answer": "Yes, entering the Great Pyramid requires an additional ticket (€20) which can be arranged on-site. We recommend deciding in the moment based on the queue."
+    },
+    {
+      "question": "Is lunch included for vegetarians?",
+      "answer": "Absolutely. We accommodate all dietary requirements — vegetarian, vegan, gluten-free, and halal — with one day's notice."
+    },
+    {
+      "question": "What should I bring?",
+      "answer": "Comfortable walking shoes, sunscreen, a hat, sunglasses, and your camera. Modest clothing is recommended (shoulders and knees covered for some sites). Water is provided throughout the day."
+    },
+    {
+      "question": "How long is the drive each way?",
+      "answer": "Around 5 hours each way through the Eastern Desert. The route is paved, scenic, and very safe — your driver makes a comfort stop halfway."
+    },
+    {
+      "question": "Is this tour safe for elderly travelers?",
+      "answer": "Yes — most sites involve walking on uneven ground but very little stair-climbing. We can adjust the pace and skip sites if needed. Let us know any mobility considerations when you book."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/cairo-pyramids.jpg",
+      "alt": "Great Pyramids of Giza at sunrise",
+      "caption": "The Great Pyramids of Giza"
+    },
+    {
+      "src": "/images/cairo-citadel.jpg",
+      "alt": "Cairo skyline from the Citadel"
+    },
+    {
+      "src": "/images/cairo-overnight.jpg",
+      "alt": "Egyptian Museum interior"
+    }
+  ],
+  "reviewIds": [
+    "t-uk-amelia",
+    "t-de-thomas",
+    "t-us-jennifer"
+  ],
+  "rating": 4.9,
+  "reviewCount": 287,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay"
+  ],
+  "badges": [
+    "bestseller",
+    "private"
+  ],
+  "groupSizeMax": 7,
+  "languages": [
+    "English",
+    "German",
+    "Russian",
+    "Arabic"
+  ],
+  "relatedSlugs": [
+    "citadel-coptic-bazaar",
+    "cairo-overnight",
+    "east-west-bank-full-day"
+  ],
+  "seo": {
+    "metaTitle": "Cairo Day Trip from Hurghada — Pyramids & Egyptian Museum",
+    "metaDescription": "Private day trip from Hurghada to the Pyramids of Giza, Sphinx, Egyptian Museum & Khan el-Khalili. Egyptologist guide, hotel pickup, all fees from €85."
+  }
+}

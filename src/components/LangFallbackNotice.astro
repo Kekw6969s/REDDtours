@@ -1,0 +1,20 @@
+---
+import type { Locale } from '@utils/i18n';
+import { getTranslations } from '@utils/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+{locale !== 'en' && (
+  <div class="bg-brand-gold-soft border border-brand-gold/30 rounded-[var(--radius-md)] px-4 py-3 text-sm text-text-primary flex items-start gap-3">
+    <svg class="w-5 h-5 text-brand-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <p class="text-sm leading-relaxed">{t.langFallback.message}</p>
+  </div>
+)}

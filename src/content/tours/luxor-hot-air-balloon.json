@@ -1,0 +1,162 @@
+{
+  "id": "luxor-hot-air-balloon",
+  "name": "Luxor Hot Air Balloon & Tombs",
+  "slug": "luxor-hot-air-balloon",
+  "destination": "luxor",
+  "duration": "Full Day — 14 hours",
+  "durationShort": "14h",
+  "durationHours": 14,
+  "price": 165,
+  "priceDisplay": "€165",
+  "image": "/images/luxor-balloon.jpg",
+  "description": "Everything in the full-day Luxor tour, plus an unforgettable sunrise hot air balloon ride over the West Bank.",
+  "longDescription": "This is the once-in-a-lifetime version of Luxor. Pickup is very early — around 03:00 — because you need to be airborne before sunrise. The balloon ride itself is 45 minutes long, gliding silently over the Valley of the Kings, the temple of Hatshepsut, and the green ribbon of the Nile while the desert flips from charcoal to gold to orange. Once you land you start the regular Luxor day: tombs, temples, lunch, Karnak, Luxor Temple. By the time you're back in Hurghada you've effectively had three sunrises in one day — and pictures that will redefine your phone wallpaper.",
+  "highlights": [
+    "45-minute sunrise hot air balloon ride over the West Bank",
+    "Valley of the Kings — three royal tombs",
+    "Temple of Hatshepsut & Colossi of Memnon",
+    "Lunch by the Nile",
+    "Karnak & Luxor Temple in afternoon light"
+  ],
+  "includes": [
+    "Sunrise hot air balloon ride (45 min)",
+    "Private A/C vehicle",
+    "Expert Egyptologist guide",
+    "Lunch at Nile-side restaurant",
+    "Hotel pickup & dropoff",
+    "All entrance fees",
+    "Balloon insurance & landing certificate"
+  ],
+  "excludes": [
+    "Tutankhamun's tomb (€15 on-site)",
+    "Photography pass for Valley of the Kings (€10)",
+    "Tips for pilot, guide & driver",
+    "Travel insurance"
+  ],
+  "itinerary": [
+    {
+      "time": "03:00",
+      "title": "Early Departure",
+      "description": "Very early pickup to reach Luxor for the balloon ride."
+    },
+    {
+      "time": "05:00",
+      "title": "Hot Air Balloon Ride",
+      "description": "Watch the sunrise over the Nile and the Valley of the Kings from above."
+    },
+    {
+      "time": "07:00",
+      "title": "Valley of the Kings",
+      "description": "Explore the royal tombs after the balloon landing."
+    },
+    {
+      "time": "09:00",
+      "title": "Temple of Hatshepsut",
+      "description": "Visit the stunning mortuary temple."
+    },
+    {
+      "time": "10:00",
+      "title": "Colossi of Memnon",
+      "description": "Photo stop at the iconic statues."
+    },
+    {
+      "time": "11:00",
+      "title": "Lunch by the Nile",
+      "description": "Relaxing lunch with Nile views."
+    },
+    {
+      "time": "13:00",
+      "title": "Karnak Temple",
+      "description": "Extended visit to the world's largest ancient temple complex."
+    },
+    {
+      "time": "15:00",
+      "title": "Luxor Temple",
+      "description": "Explore the temple at the heart of ancient Thebes."
+    },
+    {
+      "time": "16:00",
+      "title": "Return to Hurghada",
+      "description": "Journey back with unforgettable memories."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the hot air balloon safe?",
+      "answer": "Yes — we work with operators licensed by the Egyptian Civil Aviation Authority, with insurance and decades of safety records. Pilots are commercial-rated. The basket carries 16–24 passengers."
+    },
+    {
+      "question": "What if the balloon flight is cancelled due to weather?",
+      "answer": "You receive a full €70 refund for the balloon portion and continue with the ground tour. We never fly if winds are above safe thresholds — the operators are very conservative, which is exactly what you want."
+    },
+    {
+      "question": "Is there a weight limit?",
+      "answer": "No formal weight limit, but very heavy baskets do not fly. Operators occasionally redistribute passengers on the morning. This rarely affects bookings."
+    },
+    {
+      "question": "Can I bring my camera?",
+      "answer": "Yes, phones and cameras are fine. Drones are not permitted. Bring a strap — dropping it 300m up is unhelpful."
+    },
+    {
+      "question": "Is the early pickup negotiable?",
+      "answer": "Unfortunately not — the balloon launches at sunrise and we need a 5h margin for the drive. We compensate with the comfortable vehicle and lots of coffee."
+    },
+    {
+      "question": "Can I do this without the ground tour?",
+      "answer": "Yes — book just the balloon for €70 and we'll arrange the transport. WhatsApp us for that variant."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/luxor-balloon.jpg",
+      "alt": "Hot air balloons over the Nile at sunrise",
+      "caption": "Sunrise over the Valley of the Kings"
+    },
+    {
+      "src": "/images/luxor-temple.jpg",
+      "alt": "Karnak Temple"
+    },
+    {
+      "src": "/images/gallery-hatshepsut.jpg",
+      "alt": "Temple of Hatshepsut"
+    },
+    {
+      "src": "/images/luxor-overnight.jpg",
+      "alt": "Nile-side lunch"
+    }
+  ],
+  "reviewIds": [
+    "t-cz-petra",
+    "t-jp-yuki",
+    "t-se-erik"
+  ],
+  "rating": 4.9,
+  "reviewCount": 178,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay"
+  ],
+  "badges": [
+    "bestseller",
+    "private"
+  ],
+  "groupSizeMax": 7,
+  "languages": [
+    "English",
+    "German",
+    "Russian"
+  ],
+  "relatedSlugs": [
+    "east-west-bank-full-day",
+    "luxor-overnight"
+  ],
+  "seo": {
+    "metaTitle": "Luxor Hot Air Balloon Tour from Hurghada — Sunrise Flight",
+    "metaDescription": "Sunrise hot air balloon over Luxor + full day at Valley of the Kings, Karnak & Luxor Temple. Private guide, hotel pickup, all fees from €165."
+  }
+}

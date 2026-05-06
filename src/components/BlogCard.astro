@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@utils/i18n';
+import { getTranslations } from '@utils/i18n';
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  locale: Locale;
+  variant?: 'default' | 'featured';
+}
+
+const { guide, locale, variant = 'default' } = Astro.props;
+const t = getTranslations(locale);
+const href = `/${locale}/guides/${guide.id.replace(/\.mdx?$/, '')}/`;
+const date = new Date(guide.data.publishDate).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+const isFeatured = variant === 'featured';
+---
+
+<a href={href} class={`group card card-hover overflow-hidden flex flex-col h-full ${isFeatured ? 'md:flex-row' : ''}`}>
+  <div class={`relative overflow-hidden ${isFeatured ? 'md:w-1/2 aspect-[16/10] md:aspect-auto' : 'aspect-[16/10]'}`}>
+    <img src={guide.data.hero} alt={guide.data.heroAlt} class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+    {guide.data.featured && (
+      <span class="absolute top-3 start-3 badge badge-sm" style="background-color: var(--color-silver-100); color: var(--color-teal-950);">
+        {t.guides.featured}
+      </span>
+    )}
+  </div>
+  <div class={`p-5 flex flex-col flex-1 ${isFeatured ? 'md:w-1/2 md:justify-center md:p-8' : ''}`}>
+    {guide.data.tags.length > 0 && (
+      <div class="flex flex-wrap items-center gap-1.5 mb-3">
+        {guide.data.tags.slice(0, 2).map((tag) => (
+          <span class="eyebrow" style="font-size: 0.625rem;">
+            #{tag}
+          </span>
+        ))}
+      </div>
+    )}
+    <h3 class={`font-bold text-teal-900 group-hover:text-sienna-500 transition-colors leading-snug mb-3 ${isFeatured ? 'text-2xl md:text-3xl' : 'text-lg'}`} style="font-family: var(--font-display); letter-spacing: -0.02em;">
+      {guide.data.title}
+    </h3>
+    <p class={`text-teal-700 leading-relaxed mb-4 ${isFeatured ? 'text-base line-clamp-3' : 'text-sm line-clamp-2'}`}>
+      {guide.data.description}
+    </p>
+    <div class="mt-auto flex items-center gap-2 text-xs uppercase tracking-widest text-silver-400" style="font-family: var(--font-display); font-size: 0.65rem;">
+      <span>{date}</span>
+      <span>/</span>
+      <span>{guide.data.readingTimeMin} {t.guides.readingTime}</span>
+    </div>
+  </div>
+</a>

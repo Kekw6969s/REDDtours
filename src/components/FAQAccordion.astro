@@ -1,0 +1,40 @@
+---
+interface FAQItem {
+  question: string;
+  answer: string;
+  id?: string;
+}
+
+interface Props {
+  items: FAQItem[];
+  variant?: 'default' | 'flat';
+}
+
+const { items, variant = 'default' } = Astro.props;
+
+const slug = (s: string) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+---
+
+<div class={variant === 'flat' ? '' : ''}>
+  {items.map((item, idx) => {
+    const id = item.id ?? slug(item.question);
+    return (
+      <details
+        id={id}
+        class={`group bg-white transition-colors ${idx > 0 ? 'border-t' : 'border-y'}`}
+        style="border-color: var(--color-silver-300);"
+      >
+        <summary class="flex items-center justify-between gap-4 px-2 py-5 lg:py-6 cursor-pointer list-none hover:bg-bone-50 transition-colors">
+          <span class="font-bold text-base lg:text-lg text-teal-900 leading-snug" style="font-family: var(--font-display); letter-spacing: -0.01em;">{item.question}</span>
+          <svg class="w-5 h-5 shrink-0 transition-transform group-open:rotate-45" style="color: var(--color-teal-700);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </summary>
+        <div class="px-2 pb-6 text-base text-teal-700 leading-relaxed">
+          {item.answer}
+        </div>
+      </details>
+    );
+  })}
+</div>

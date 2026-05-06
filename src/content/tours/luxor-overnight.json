@@ -1,0 +1,161 @@
+{
+  "id": "luxor-overnight",
+  "name": "Luxor Overnight — Relaxed Exploration",
+  "slug": "luxor-overnight",
+  "destination": "luxor",
+  "duration": "2 Days / 1 Night",
+  "durationShort": "2d",
+  "durationHours": 36,
+  "price": 175,
+  "priceDisplay": "€175",
+  "image": "/images/luxor-overnight.jpg",
+  "description": "Experience Luxor at a relaxed pace over two days. Visit all major sites with time to soak in the atmosphere of ancient Thebes.",
+  "longDescription": "Luxor deserves more than one day. The temples are huge, the tombs are layered, and Egypt's heat encourages an afternoon nap rather than a forced march. The overnight version splits the day-trip across two unhurried mornings, a Nile-side hotel, and an evening for a felucca or a souq wander. You see everything the day-trip sees, with time to actually look. You can also add the hot-air balloon to day two for an extra €70 — a popular combo.",
+  "highlights": [
+    "Two unhurried mornings instead of one rushed day",
+    "1 night at a Nile-side hotel",
+    "Karnak in afternoon light, Valley of the Kings in early-morning cool",
+    "Free evening for a felucca, souq, or just rest",
+    "Hot air balloon add-on available (+€70)"
+  ],
+  "includes": [
+    "Private A/C vehicle (2 days)",
+    "Expert Egyptologist guide (2 days)",
+    "1 night at Nile-side hotel",
+    "All meals — 2 lunches, 1 breakfast, 1 dinner",
+    "Hotel pickup & dropoff",
+    "All entrance fees"
+  ],
+  "excludes": [
+    "Optional hot air balloon ride (+€70)",
+    "5-star hotel upgrade (+€35/night)",
+    "Felucca or souq spending money",
+    "Tips for guide & driver",
+    "Travel insurance"
+  ],
+  "itinerary": [
+    {
+      "time": "Day 1 — 07:00",
+      "title": "Depart Hurghada",
+      "description": "Morning departure to Luxor."
+    },
+    {
+      "time": "Day 1 — 10:00",
+      "title": "Karnak Temple",
+      "description": "Extended exploration of the massive temple complex."
+    },
+    {
+      "time": "Day 1 — 13:00",
+      "title": "Lunch & Check-in",
+      "description": "Nile-side lunch followed by hotel check-in."
+    },
+    {
+      "time": "Day 1 — 15:00",
+      "title": "Luxor Temple",
+      "description": "Afternoon visit to the beautifully preserved temple."
+    },
+    {
+      "time": "Day 1 — 18:00",
+      "title": "Free Evening",
+      "description": "Explore Luxor's souq or relax at the hotel."
+    },
+    {
+      "time": "Day 2 — 06:00",
+      "title": "Valley of the Kings",
+      "description": "Early morning visit to beat the crowds and heat."
+    },
+    {
+      "time": "Day 2 — 09:00",
+      "title": "Temple of Hatshepsut",
+      "description": "Visit the stunning terraced temple."
+    },
+    {
+      "time": "Day 2 — 11:00",
+      "title": "Colossi of Memnon & Lunch",
+      "description": "Photo stop and farewell lunch."
+    },
+    {
+      "time": "Day 2 — 14:00",
+      "title": "Return to Hurghada",
+      "description": "Afternoon departure back."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I add the hot air balloon to the overnight tour?",
+      "answer": "Yes, the balloon ride can be added for an additional €70 — most travelers slot it in on day 2 morning, which actually frees up the rest of the day for sites."
+    },
+    {
+      "question": "What hotel will I stay at?",
+      "answer": "We rotate between three Nile-side 4-star hotels in central Luxor. We confirm the exact one when you book."
+    },
+    {
+      "question": "Can I extend to a third day?",
+      "answer": "Yes — Aswan and Abu Simbel are reachable by overnight train. WhatsApp us for the multi-day option."
+    },
+    {
+      "question": "Is the felucca ride extra?",
+      "answer": "A 1-hour felucca on the Nile is roughly €10–€15 — your guide can arrange directly with a captain we trust."
+    },
+    {
+      "question": "Single supplement?",
+      "answer": "Yes, €30 single-room supplement. Otherwise the price is per person based on shared twin/double."
+    },
+    {
+      "question": "What's the dress code in Luxor?",
+      "answer": "Modest — shoulders and knees covered for temples and old churches/mosques. Lighter than Cairo overall."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/luxor-overnight.jpg",
+      "alt": "Nile at dusk in Luxor"
+    },
+    {
+      "src": "/images/luxor-temple.jpg",
+      "alt": "Karnak Temple"
+    },
+    {
+      "src": "/images/gallery-hatshepsut.jpg",
+      "alt": "Temple of Hatshepsut"
+    },
+    {
+      "src": "/images/luxor-balloon.jpg",
+      "alt": "Hot air balloons over the West Bank"
+    }
+  ],
+  "reviewIds": [
+    "t-it-marco",
+    "t-au-mark"
+  ],
+  "rating": 4.9,
+  "reviewCount": 84,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay"
+  ],
+  "badges": [
+    "family-friendly",
+    "private"
+  ],
+  "groupSizeMax": 7,
+  "languages": [
+    "English",
+    "German",
+    "Russian"
+  ],
+  "relatedSlugs": [
+    "east-west-bank-full-day",
+    "luxor-hot-air-balloon",
+    "cairo-overnight"
+  ],
+  "seo": {
+    "metaTitle": "Luxor 2-Day Tour from Hurghada — Overnight at the Nile",
+    "metaDescription": "2-day Luxor experience from Hurghada with Nile-side hotel. Valley of the Kings, Karnak, Hatshepsut & Luxor Temple at a relaxed pace from €175."
+  }
+}

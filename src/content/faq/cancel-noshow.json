@@ -1,0 +1,7 @@
+{
+  "id": "cancel-noshow",
+  "question": "What happens if I miss the pickup?",
+  "answer": "Drivers wait 15 minutes at the agreed pickup time. If you don't show, the tour is forfeited. If you let us know in advance — even an hour before — we can reschedule for free or refund any deposit.",
+  "category": "cancellation",
+  "order": 3
+}

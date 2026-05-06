@@ -1,0 +1,143 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BlogCard from '@components/BlogCard.astro';
+import RelatedTours from '@components/RelatedTours.astro';
+import CTABanner from '@components/CTABanner.astro';
+import LangFallbackNotice from '@components/LangFallbackNotice.astro';
+import { getTranslations, locales } from '@utils/i18n';
+import { getCollection, render } from 'astro:content';
+import { getTourBySlug } from '@utils/tours';
+import type { Locale } from '@utils/i18n';
+import type { Tour } from '@utils/tours';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => !g.data.draft);
+  return locales.flatMap((lang) =>
+    guides.map((guide) => ({
+      params: { lang, slug: guide.id.replace(/\.mdx?$/, '') },
+      props: { guide },
+    })),
+  );
+}
+
+const { lang } = Astro.params;
+const locale = lang as Locale;
+const t = getTranslations(locale);
+const { guide } = Astro.props;
+
+const { Content } = await render(guide);
+
+const allGuides = (await getCollection('guides', (g) => !g.data.draft))
+  .filter((g) => g.id !== guide.id)
+  .sort((a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime())
+  .slice(0, 2);
+
+const relatedTours = (
+  await Promise.all(guide.data.relatedTourSlugs.map((s: string) => getTourBySlug(s)))
+).filter((t): t is Tour => Boolean(t));
+
+const date = new Date(guide.data.publishDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const breadcrumbs = [
+  { label: t.breadcrumbs.home, href: `/${locale}/` },
+  { label: t.nav.guides, href: `/${locale}/guides/` },
+  { label: guide.data.title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.data.title,
+  description: guide.data.description,
+  image: new URL(guide.data.hero, Astro.site).toString(),
+  datePublished: new Date(guide.data.publishDate).toISOString(),
+  ...(guide.data.updatedDate ? { dateModified: new Date(guide.data.updatedDate).toISOString() } : {}),
+  author: { '@type': 'Organization', name: guide.data.author },
+  publisher: {
+    '@type': 'Organization',
+    name: 'REDtour',
+    logo: { '@type': 'ImageObject', url: new URL('/images/logo.png', Astro.site).toString() },
+  },
+};
+---
+
+<Layout
+  locale={locale}
+  title={guide.data.title}
+  description={guide.data.description}
+  ogImage={guide.data.hero}
+>
+  <article>
+    <section class="bg-brand-navy text-white pt-24 pb-12 lg:pt-32 lg:pb-16 -mt-20 lg:-mt-24 relative overflow-hidden">
+      <div class="absolute inset-0">
+        <img src={guide.data.hero} alt={guide.data.heroAlt} class="w-full h-full object-cover opacity-30" />
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/80 via-brand-navy/60 to-brand-navy"></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="mt-6">
+          {guide.data.tags.length > 0 && (
+            <div class="flex flex-wrap items-center gap-1.5 mb-4">
+              {guide.data.tags.slice(0, 3).map((tag: string) => (
+                <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1 bg-white/15 text-white">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+          <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight max-w-3xl">{guide.data.title}</h1>
+          <p class="mt-4 text-lg text-white/85 max-w-2xl">{guide.data.description}</p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/70">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+              {guide.data.author}
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              {date}
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              {guide.data.readingTimeMin} {t.guides.readingTime}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 lg:py-16 bg-white">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        {locale !== 'en' && (
+          <div class="mb-8">
+            <LangFallbackNotice locale={locale} />
+          </div>
+        )}
+        <div class="prose-tour text-text-primary">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    {relatedTours.length > 0 && (
+      <RelatedTours tours={relatedTours} locale={locale} title={t.guides.relatedTours} />
+    )}
+
+    {allGuides.length > 0 && (
+      <section class="py-12 lg:py-16 bg-bg-primary">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl lg:text-3xl font-extrabold text-text-primary mb-6">{t.guides.moreGuides}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {allGuides.map((g) => (
+              <BlogCard guide={g} locale={locale} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <CTABanner locale={locale} />
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} is:inline></script>
+</Layout>

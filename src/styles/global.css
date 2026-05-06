@@ -1,0 +1,633 @@
+@import "tailwindcss";
+
+/* ───────────── Self-hosted variable fonts (mirror dive-red) ───────────── */
+/* font-display: optional avoids the FOUT/CLS that fontsource's default swap behaviour causes */
+
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 300 700;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: italic;
+  font-display: optional;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  /* ──────────────────────────────────────────────────────────────
+   * Logo-derived primary palette — deep teal + brushed silver
+   * ────────────────────────────────────────────────────────────── */
+  --color-teal-950: #0F2A33;   /* hero blocks, footer, deepest CTA bg */
+  --color-teal-900: #1A3D49;   /* logo background, primary text on bone */
+  --color-teal-800: #234B58;   /* elevated dark surface */
+  --color-teal-700: #2D5C6B;   /* secondary text on bone */
+  --color-teal-600: #3A6F7F;   /* hover on dark */
+  --color-teal-500: #4D8A9C;
+
+  --color-silver-50:  #F5F7F8;
+  --color-silver-100: #E2E8EC; /* primary text on dark, action color on dark */
+  --color-silver-200: #C9D1D6;
+  --color-silver-300: #A8B3BA;
+  --color-silver-400: #818D95;
+
+  --color-bone-50:  #FAF8F5;   /* DEFAULT page bg */
+  --color-bone-100: #F2EEE8;   /* card on light, muted block */
+  --color-bone-200: #E5DFD5;   /* dividers on light */
+  --color-bone-300: #D4CCBE;
+  --color-bone-700: #2A2520;   /* deepest text on light */
+
+  /* Sienna — the single warm accent. Replaces old "brand red" */
+  --color-sienna-500: #A85042;
+  --color-sienna-600: #8E3F32;
+  --color-sienna-50:  #F8E8E4;
+
+  /* Functional — restrained */
+  --color-success: #6B8E7F;       /* sage */
+  --color-success-soft: rgba(107, 142, 127, 0.14);
+  --color-danger: #A85042;        /* sienna doubles as error */
+  --color-danger-soft: var(--color-sienna-50);
+  --color-warning: #B89968;       /* aged brass — ratings, premium accents */
+  --color-warning-soft: rgba(184, 153, 104, 0.14);
+  --color-trust: #2D5C6B;         /* teal-700 — replaces old sky-blue trust */
+  --color-trust-soft: rgba(45, 92, 107, 0.10);
+  /* WhatsApp re-tinted to match theme — every WhatsApp surface uses teal */
+  --color-whatsapp: var(--color-teal-800);
+  --color-whatsapp-hover: var(--color-teal-900);
+
+  /* ──────────────────────────────────────────────────────────────
+   * Semantic aliases — these drive components
+   * ────────────────────────────────────────────────────────────── */
+  --color-bg-primary:        var(--color-bone-50);
+  --color-bg-elevated:       #FFFFFF;
+  --color-bg-deep:           var(--color-teal-950);
+  --color-bg-deep-elevated:  var(--color-teal-900);
+  --color-bg-muted:          var(--color-bone-100);
+  --color-bg-dark:           var(--color-teal-950);
+
+  --color-text-primary:      var(--color-teal-900);
+  --color-text-secondary:    var(--color-teal-700);
+  --color-text-muted:        var(--color-silver-400);
+  --color-text-light:        var(--color-silver-100);
+  --color-text-inverse:      var(--color-silver-100);
+  --color-text-on-deep:      var(--color-silver-100);
+  --color-text-on-deep-mute: var(--color-silver-300);
+
+  --color-link:              var(--color-sienna-500);
+  --color-link-hover:        var(--color-sienna-600);
+
+  --color-border-subtle:     var(--color-bone-200);
+  --color-border-default:    var(--color-silver-300);
+  --color-border-strong:     var(--color-teal-700);
+
+  /* ──────────────────────────────────────────────────────────────
+   * Brand-key compatibility shim
+   * Keeps existing `bg-brand-red`, `text-brand-navy`, `text-brand-gold`
+   * etc. working without touching 100+ files. Retire in a follow-up
+   * rename pass after visual review.
+   * ────────────────────────────────────────────────────────────── */
+  --color-brand-red:        var(--color-sienna-500);
+  --color-brand-red-hover:  var(--color-sienna-600);
+  --color-brand-red-soft:   var(--color-sienna-50);
+  --color-brand-navy:       var(--color-teal-900);
+  --color-brand-navy-light: var(--color-teal-700);
+  --color-brand-gold:       var(--color-warning);
+  --color-brand-gold-hover: #A18650;
+  --color-brand-gold-soft:  var(--color-warning-soft);
+
+  /* ──────────────────────────────────────────────────────────────
+   * Type — mirror dive-red exactly
+   * ────────────────────────────────────────────────────────────── */
+  --font-display:   'Space Grotesk Variable', system-ui, sans-serif;
+  --font-body:      'Manrope Variable', system-ui, sans-serif;
+  --font-editorial: 'Fraunces Variable', Georgia, serif;
+  --font-sans-en:   'Manrope Variable', system-ui, sans-serif;       /* alias kept for back-compat */
+  --font-sans-ar:   'Cairo', 'Manrope Variable', system-ui, sans-serif;
+
+  /* Spacing extras */
+  --spacing-18:  4.5rem;
+  --spacing-88:  22rem;
+  --spacing-128: 32rem;
+
+  /* Radii */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;     /* default action radius (mixed scheme: rect for buttons) */
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-card: 18px;     /* dive-red card radius */
+  --radius-pill: 9999px;
+
+  /* Shadows — replace old red-tinted glows with deep-teal subtle elevation */
+  --shadow-card:        0 1px 2px rgba(15, 42, 51, 0.06), 0 4px 12px -6px rgba(15, 42, 51, 0.08);
+  --shadow-card-hover:  0 1px 2px rgba(15, 42, 51, 0.08), 0 14px 32px -10px rgba(15, 42, 51, 0.18);
+  --shadow-elevated:
+    0 1px 2px rgba(15, 42, 51, 0.06),
+    0 8px 24px rgba(15, 42, 51, 0.08),
+    0 24px 48px -16px rgba(15, 42, 51, 0.12);
+  --shadow-deep:
+    0 30px 80px -20px rgba(15, 42, 51, 0.45),
+    0 10px 30px -10px rgba(15, 42, 51, 0.25);
+  --shadow-sticky:        0 20px 40px -12px rgba(15, 42, 51, 0.18), 0 8px 16px -8px rgba(15, 42, 51, 0.10);
+  --shadow-modal:         0 30px 60px -20px rgba(15, 42, 51, 0.30);
+  --shadow-button-primary: 0 1px 2px rgba(15, 42, 51, 0.10), 0 8px 20px -8px rgba(15, 42, 51, 0.20);
+  --shadow-button-whatsapp: 0 4px 12px -2px rgba(37, 211, 102, 0.25);
+
+  /* Motion — slower, more luxurious */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-luxury:   cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 450ms;
+
+  /* Z-index */
+  --z-base: 0;
+  --z-sticky-card: 30;
+  --z-header: 50;
+  --z-fab: 60;
+  --z-overlay: 80;
+  --z-modal: 100;
+  --z-toast: 110;
+}
+
+/* ───────────── Base ───────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-sans-ar);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+::selection {
+  background: var(--color-teal-900);
+  color: var(--color-silver-100);
+}
+
+/* Focus-visible for accessibility */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-sienna-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bone-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-silver-300);
+  border-radius: var(--radius-xs);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-teal-700);
+}
+
+/* ───────────── Components ───────────── */
+
+@layer components {
+  /* ── Buttons (mixed scheme: rect 10px primary; pills opt-in via .btn-pill) ─ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    transition: background-color var(--duration-base) var(--ease-luxury),
+                border-color var(--duration-base) var(--ease-luxury),
+                color var(--duration-base) var(--ease-luxury),
+                box-shadow var(--duration-base) var(--ease-luxury),
+                transform var(--duration-fast) var(--ease-luxury);
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  /* Primary — deep teal, hovers to sienna pop */
+  .btn-primary {
+    background-color: var(--color-teal-900);
+    color: var(--color-silver-100);
+    box-shadow: var(--shadow-button-primary);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-sienna-500);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -10px rgba(168, 80, 66, 0.45);
+  }
+
+  /* Secondary — outlined teal on light surfaces */
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-teal-900);
+    border: 1.5px solid var(--color-teal-900);
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-teal-900);
+    color: var(--color-silver-100);
+  }
+
+  /* Ghost — for use on dark heroes */
+  .btn-ghost {
+    background-color: rgba(245, 247, 248, 0.06);
+    backdrop-filter: blur(8px);
+    color: var(--color-silver-100);
+    border: 1px solid rgba(245, 247, 248, 0.20);
+  }
+  .btn-ghost:hover {
+    background-color: rgba(245, 247, 248, 0.14);
+    border-color: rgba(245, 247, 248, 0.36);
+  }
+
+  /* WhatsApp — outlined ghost; only the icon stays branded green */
+  .btn-whatsapp {
+    background-color: transparent;
+    color: var(--color-teal-900);
+    border: 1px solid var(--color-silver-300);
+  }
+  .btn-whatsapp:hover {
+    border-color: var(--color-teal-700);
+    background-color: var(--color-bone-100);
+  }
+  .btn-whatsapp svg {
+    color: var(--color-whatsapp);
+  }
+  /* On dark surfaces, the ghost flips */
+  .btn-whatsapp.on-deep {
+    color: var(--color-silver-100);
+    border-color: rgba(245, 247, 248, 0.30);
+  }
+  .btn-whatsapp.on-deep:hover {
+    background-color: rgba(245, 247, 248, 0.10);
+    border-color: var(--color-silver-100);
+  }
+
+  .btn-lg {
+    padding: 1.125rem 2rem;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    border-radius: 8px;
+  }
+
+  /* Opt-in pill shape for nav/filter actions */
+  .btn-pill { border-radius: var(--radius-pill) !important; }
+
+  /* ── Pills / chips / badges (always pill-shaped) ───────────────── */
+  .pill,
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  /* Tighter density variant for in-card meta-rows */
+  .badge-sm {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.10em;
+  }
+
+  .badge-trust {
+    background-color: var(--color-trust-soft);
+    color: var(--color-teal-900);
+  }
+
+  .badge-pickup {
+    background-color: var(--color-warning-soft);
+    color: #6B5530;
+  }
+
+  .badge-cancel {
+    background-color: var(--color-success-soft);
+    color: #3F5C50;
+  }
+
+  .badge-bestseller {
+    background-color: var(--color-sienna-500);
+    color: #FFFFFF;
+    letter-spacing: 0.18em;
+  }
+
+  .badge-new {
+    background-color: var(--color-warning);
+    color: var(--color-teal-950);
+  }
+
+  .badge-rating {
+    background-color: #FFFFFF;
+    color: var(--color-teal-900);
+    border: 1px solid var(--color-bone-200);
+    box-shadow: var(--shadow-card);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ── Cards ─────────────────────────────────────────────────────── */
+  .card {
+    background-color: var(--color-bg-elevated);
+    border: 1px solid var(--color-bone-200);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow var(--duration-slow) var(--ease-luxury),
+                transform var(--duration-slow) var(--ease-luxury),
+                border-color var(--duration-base) var(--ease-luxury);
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-silver-300);
+    transform: translateY(-2px);
+  }
+
+  /* ── Editorial / eyebrow / hero overlay (mirror dive-red) ──────── */
+  .editorial {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-feature-settings: 'ss01', 'kern';
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-teal-700);
+  }
+  .eyebrow-on-deep,
+  .eyebrow.invert {
+    color: var(--color-silver-300);
+  }
+
+  .display-eyebrow {
+    /* dive-red parity alias */
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-teal-700);
+  }
+  .display-eyebrow.invert { color: var(--color-silver-300); }
+
+  /* Hairline rules */
+  .rule-silver {
+    border: 0;
+    border-top: 1px solid var(--color-silver-300);
+  }
+  .rule-bone {
+    border: 0;
+    border-top: 1px solid var(--color-bone-200);
+  }
+
+  /* Hero overlay — apply on `.relative` parent */
+  .hero-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 42, 51, 0.45) 0%, rgba(15, 42, 51, 0.85) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-overlay > * { position: relative; z-index: 2; }
+
+  /* Section padding tokens — match dive-red */
+  .section {
+    padding-top: clamp(4rem, 8vw, 7rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+  .section-tight {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  /* ── Prose for MDX guides ──────────────────────────────────────── */
+  .prose-tour h2 {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--color-teal-900);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .prose-tour h3 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-teal-900);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .prose-tour p {
+    font-family: var(--font-body);
+    margin-bottom: 1.25rem;
+    line-height: 1.75;
+    color: var(--color-teal-900);
+  }
+
+  .prose-tour a {
+    color: var(--color-sienna-500);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color var(--duration-base) var(--ease-luxury);
+  }
+
+  .prose-tour a:hover {
+    color: var(--color-sienna-600);
+  }
+
+  .prose-tour ul,
+  .prose-tour ol {
+    margin: 1rem 0 1.5rem;
+    padding-inline-start: 1.5rem;
+  }
+
+  .prose-tour li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .prose-tour blockquote {
+    border-inline-start: 2px solid var(--color-silver-300);
+    padding-inline-start: 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--color-teal-700);
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-size: 1.125rem;
+  }
+
+  .prose-tour img {
+    border-radius: var(--radius-card);
+    margin: 1.5rem 0;
+  }
+
+  .prose-tour strong { color: var(--color-teal-950); font-weight: 700; }
+}
+
+/* ───────────── Glass utilities (parity w/ dive-red) ───────────── */
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+@utility glass-dark {
+  background: rgba(15, 42, 51, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(245, 247, 248, 0.08);
+}
+
+/* ───────────── Animations ───────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s var(--ease-luxury) forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--color-bone-100) 0%, var(--color-bg-elevated) 50%, var(--color-bone-100) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-luxury),
+    transform 0.8s var(--ease-luxury);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+.rtl-dir {
+  direction: rtl;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Scroll snap for horizontal rails */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+}
+
+.scroll-snap-x > * {
+  scroll-snap-align: start;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}

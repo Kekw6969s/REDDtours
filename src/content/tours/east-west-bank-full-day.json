@@ -1,0 +1,161 @@
+{
+  "id": "luxor-east-west-bank",
+  "name": "Luxor East & West Bank Full Day",
+  "slug": "east-west-bank-full-day",
+  "destination": "luxor",
+  "duration": "Full Day — 12 hours",
+  "durationShort": "12h",
+  "durationHours": 12,
+  "price": 95,
+  "priceDisplay": "€95",
+  "image": "/images/luxor-temple.jpg",
+  "description": "Walk through the Valley of the Kings, stand in awe at Karnak Temple, and visit the stunning Temple of Hatshepsut — all in one incredible day.",
+  "longDescription": "Luxor in a day means moving with intent — and we do. You leave Hurghada before dawn so you reach the Valley of the Kings by mid-morning, before the sun and the cruise crowds turn it brutal. Three royal tombs are included and your Egyptologist guide explains the hieroglyphs and the politics that put each pharaoh underground. From there, a short drive to Hatshepsut's terraced mortuary temple — one of the most striking buildings in Egypt — and a photo stop at the Colossi of Memnon. Lunch is by the Nile, slow, with time to sit. The afternoon is the East Bank: Karnak's Great Hypostyle Hall (134 columns, three storeys high) and Luxor Temple, ideally caught in late-afternoon light. You're back in Hurghada by late evening with a phone full of pictures and a head full of pharaohs.",
+  "highlights": [
+    "Three royal tombs in the Valley of the Kings",
+    "Temple of Hatshepsut — Egypt's female pharaoh",
+    "Colossi of Memnon photo stop",
+    "Lunch by the Nile",
+    "Karnak Temple's Great Hypostyle Hall (134 columns)",
+    "Luxor Temple in late-afternoon light"
+  ],
+  "includes": [
+    "Private A/C vehicle",
+    "Expert Egyptologist guide",
+    "Lunch at Nile-side restaurant",
+    "Hotel pickup & dropoff",
+    "All entrance fees (3 tombs in Valley of the Kings)",
+    "Bottled water"
+  ],
+  "excludes": [
+    "Tutankhamun's tomb (additional €15 on-site)",
+    "Photography pass for Valley of the Kings (€10)",
+    "Additional tombs beyond the 3 included",
+    "Tips for guide & driver",
+    "Travel insurance"
+  ],
+  "itinerary": [
+    {
+      "time": "05:00",
+      "title": "Pickup from Hurghada",
+      "description": "Early departure to maximize your time in Luxor."
+    },
+    {
+      "time": "08:30",
+      "title": "Valley of the Kings",
+      "description": "Explore three royal tombs including the option to visit Tutankhamun's tomb."
+    },
+    {
+      "time": "10:30",
+      "title": "Temple of Hatshepsut",
+      "description": "Marvel at the magnificent mortuary temple built for Egypt's female pharaoh."
+    },
+    {
+      "time": "11:30",
+      "title": "Colossi of Memnon",
+      "description": "Photo stop at the two massive stone statues."
+    },
+    {
+      "time": "12:30",
+      "title": "Lunch by the Nile",
+      "description": "Relax with a delicious lunch overlooking the Nile River."
+    },
+    {
+      "time": "14:00",
+      "title": "Karnak Temple",
+      "description": "Walk through the Great Hypostyle Hall with its 134 massive columns."
+    },
+    {
+      "time": "16:00",
+      "title": "Luxor Temple",
+      "description": "Visit the beautifully illuminated temple at the heart of ancient Thebes."
+    },
+    {
+      "time": "17:00",
+      "title": "Return to Hurghada",
+      "description": "Comfortable drive back with memories of ancient Egypt."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many tombs can I visit in the Valley of the Kings?",
+      "answer": "The standard ticket includes entry to 3 tombs of your choosing. Tutankhamun's tomb requires an additional €15 ticket on-site. The opening rotation changes — your guide will recommend the most spectacular tombs open that day."
+    },
+    {
+      "question": "Is the drive from Hurghada scenic?",
+      "answer": "Yes, the 4-hour drive crosses the Eastern Desert with stunning mountain views. Your driver makes a comfort stop halfway."
+    },
+    {
+      "question": "Can I take photos inside the tombs?",
+      "answer": "Photography passes are available for purchase at the Valley of the Kings entrance (€10). Without a pass, you cannot photograph inside tombs but you can take exterior photos freely."
+    },
+    {
+      "question": "How hot is Luxor in summer?",
+      "answer": "Luxor in June–August routinely hits 42°C. We supply unlimited water and adjust the pace. October–April is ideal weather. Hot air balloon excursions don't fly in the windiest weeks."
+    },
+    {
+      "question": "Is this tour suitable for kids?",
+      "answer": "Yes, but it's a long day. Children under 6 may struggle with the early start. Children over 8 typically love it — the mummies and sarcophagi are big hits."
+    },
+    {
+      "question": "Are wheelchairs accessible?",
+      "answer": "Karnak and Luxor Temple are partially wheelchair-friendly. The Valley of the Kings and Hatshepsut are not — they involve uneven steps and ramps. Let us know your needs and we'll plan a route that works."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/luxor-temple.jpg",
+      "alt": "Karnak Temple's Hypostyle Hall",
+      "caption": "Karnak Temple's Great Hypostyle Hall"
+    },
+    {
+      "src": "/images/gallery-hatshepsut.jpg",
+      "alt": "Temple of Hatshepsut"
+    },
+    {
+      "src": "/images/luxor-balloon.jpg",
+      "alt": "Sunrise over the Valley of the Kings"
+    },
+    {
+      "src": "/images/luxor-overnight.jpg",
+      "alt": "Nile-side lunch view"
+    }
+  ],
+  "reviewIds": [
+    "t-de-thomas",
+    "t-it-marco",
+    "t-cz-petra"
+  ],
+  "rating": 4.9,
+  "reviewCount": 312,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay",
+    "Marsa Alam"
+  ],
+  "badges": [
+    "bestseller",
+    "private"
+  ],
+  "groupSizeMax": 7,
+  "languages": [
+    "English",
+    "German",
+    "Russian",
+    "Arabic"
+  ],
+  "relatedSlugs": [
+    "luxor-hot-air-balloon",
+    "luxor-overnight",
+    "pyramids-museum-full-day"
+  ],
+  "seo": {
+    "metaTitle": "Luxor Day Trip from Hurghada — Valley of Kings & Karnak",
+    "metaDescription": "Private day trip from Hurghada to Luxor's Valley of the Kings, Karnak, Hatshepsut & Luxor Temple. Egyptologist guide, lunch & all fees from €95."
+  }
+}

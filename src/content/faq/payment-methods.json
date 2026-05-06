@@ -1,0 +1,7 @@
+{
+  "id": "payment-methods",
+  "question": "What payment methods do you accept?",
+  "answer": "Cash (EUR, USD, GBP, EGP) on the day for tours. Bank transfer or PayPal for deposits and overnight bookings. We don't accept card on the day — local card readers are unreliable. We can arrange Stripe by request.",
+  "category": "payment",
+  "order": 1
+}

@@ -1,0 +1,153 @@
+---
+interface GalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  images: GalleryImage[];
+  galleryId?: string;
+}
+
+const { images, galleryId = 'gallery' } = Astro.props;
+
+const main = images[0];
+const thumbs = images.slice(1, 5);
+---
+
+{main && (
+  <div class="relative rounded-[var(--radius-lg)] overflow-hidden bg-gray-100">
+    <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-1.5 aspect-[16/9] md:aspect-[16/8]">
+      {/* Main image */}
+      <button
+        type="button"
+        data-gallery-id={galleryId}
+        data-gallery-index="0"
+        class="relative md:col-span-2 md:row-span-2 group overflow-hidden cursor-zoom-in"
+      >
+        <img src={main.src} alt={main.alt} class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <span class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></span>
+      </button>
+      {/* Thumbs */}
+      {thumbs.map((img, i) => (
+        <button
+          type="button"
+          data-gallery-id={galleryId}
+          data-gallery-index={i + 1}
+          class="relative hidden md:block group overflow-hidden cursor-zoom-in"
+        >
+          <img src={img.src} alt={img.alt} class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          <span class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></span>
+        </button>
+      ))}
+    </div>
+
+    {images.length > 1 && (
+      <button
+        type="button"
+        data-gallery-id={galleryId}
+        data-gallery-index="0"
+        class="absolute bottom-3 end-3 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-brand-navy px-3 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-white transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2.586a1 1 0 01.707.293L11 6h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 11l2 2-4 4-4-4 2-2" />
+        </svg>
+        {images.length} photos
+      </button>
+    )}
+  </div>
+)}
+
+{/* Lightbox */}
+<dialog
+  id={`${galleryId}-lightbox`}
+  class="m-0 max-w-full max-h-full w-screen h-screen bg-black/95 backdrop:bg-black/0 p-0 outline-none"
+  data-gallery-lightbox={galleryId}
+>
+  <div class="relative w-full h-full flex items-center justify-center">
+    <button
+      type="button"
+      data-gallery-close
+      class="absolute top-4 end-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      aria-label="Close gallery"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+    <button
+      type="button"
+      data-gallery-prev
+      class="absolute start-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      aria-label="Previous"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+    </button>
+    <button
+      type="button"
+      data-gallery-next
+      class="absolute end-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      aria-label="Next"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+    </button>
+    <figure class="max-w-[92vw] max-h-[88vh] flex flex-col items-center gap-3">
+      <img data-gallery-current alt="" class="max-w-full max-h-[80vh] object-contain rounded-md" />
+      <figcaption data-gallery-caption class="text-white/80 text-sm text-center"></figcaption>
+      <p class="text-white/60 text-xs"><span data-gallery-pos>1</span> / <span data-gallery-total>{images.length}</span></p>
+    </figure>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ galleryId, images }}>
+  (() => {
+    const root = document.querySelector(`[data-gallery-lightbox="${galleryId}"]`);
+    if (!root) return;
+    const triggers = document.querySelectorAll(`[data-gallery-id="${galleryId}"]`);
+    const img = root.querySelector('[data-gallery-current]');
+    const cap = root.querySelector('[data-gallery-caption]');
+    const pos = root.querySelector('[data-gallery-pos]');
+    const closeBtn = root.querySelector('[data-gallery-close]');
+    const prevBtn = root.querySelector('[data-gallery-prev]');
+    const nextBtn = root.querySelector('[data-gallery-next]');
+    let idx = 0;
+
+    const render = () => {
+      const item = images[idx];
+      if (!item || !img) return;
+      img.src = item.src;
+      img.alt = item.alt;
+      if (cap) cap.textContent = item.caption || '';
+      if (pos) pos.textContent = String(idx + 1);
+    };
+
+    const open = (i) => {
+      idx = i;
+      render();
+      if (root.showModal) root.showModal();
+    };
+    const close = () => { if (root.close) root.close(); };
+    const next = () => { idx = (idx + 1) % images.length; render(); };
+    const prev = () => { idx = (idx - 1 + images.length) % images.length; render(); };
+
+    triggers.forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const i = parseInt(el.getAttribute('data-gallery-index') || '0', 10);
+        open(i);
+      });
+    });
+    closeBtn?.addEventListener('click', close);
+    prevBtn?.addEventListener('click', prev);
+    nextBtn?.addEventListener('click', next);
+    root.addEventListener('click', (e) => {
+      if (e.target === root) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!root.open) return;
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>

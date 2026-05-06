@@ -1,0 +1,7 @@
+{
+  "id": "transfers-stops",
+  "question": "Can the driver make extra stops?",
+  "answer": "Yes — supermarket runs, currency exchange, photo stops on the way are all fine. Just tell us in advance. Multiple-hour deviations are quoted as small surcharges.",
+  "category": "transfers",
+  "order": 4
+}

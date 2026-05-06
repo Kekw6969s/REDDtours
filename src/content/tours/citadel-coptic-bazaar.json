@@ -1,0 +1,141 @@
+{
+  "id": "cairo-citadel-coptic",
+  "name": "Citadel, Coptic Cairo & Khan el-Khalili",
+  "slug": "citadel-coptic-bazaar",
+  "destination": "cairo",
+  "duration": "Full Day — 8 hours",
+  "durationShort": "8h",
+  "durationHours": 8,
+  "price": 75,
+  "priceDisplay": "€75",
+  "image": "/images/cairo-citadel.jpg",
+  "description": "Explore the Saladin Citadel, the Hanging Church, Ben Ezra Synagogue, and the vibrant Khan el-Khalili bazaar.",
+  "longDescription": "This is the deeper-Cairo day trip — the one for travelers who've already seen the pyramids, or who'd rather skip the Giza crowds and spend the day in the city's medieval and religious heart. You'll start at the Saladin Citadel for sweeping views over Cairo's rooftops and the dome of the Mosque of Muhammad Ali. From there, the rhythm slows: a long, unhurried morning in Coptic Cairo wandering through the Hanging Church, the Ben Ezra Synagogue, and St Sergius — three of the oldest places of worship still standing in the city. Lunch is at a family-run restaurant we've used for years. The afternoon is for Khan el-Khalili — a thousand-year-old market that's part bazaar, part theatre. Your guide will help you bargain for spices, perfumes, and silver, and point you toward the cafés the locals actually drink at.",
+  "highlights": [
+    "Saladin Citadel & Mosque of Muhammad Ali",
+    "Hanging Church, Ben Ezra Synagogue & St Sergius — Coptic Cairo",
+    "Slow lunch at a family-run Egyptian restaurant",
+    "Real-time bargaining lessons in Khan el-Khalili"
+  ],
+  "includes": [
+    "Private A/C vehicle",
+    "Expert Egyptologist guide",
+    "Lunch at local restaurant",
+    "Hotel pickup & dropoff",
+    "All entrance fees",
+    "Bottled water"
+  ],
+  "excludes": [
+    "Personal shopping in the bazaar",
+    "Tips for guide & driver",
+    "Travel insurance",
+    "Drinks beyond bottled water"
+  ],
+  "itinerary": [
+    {
+      "time": "08:00",
+      "title": "Pickup from hotel",
+      "description": "Morning departure from your Hurghada hotel."
+    },
+    {
+      "time": "10:30",
+      "title": "Saladin Citadel",
+      "description": "Visit the medieval Islamic fortification and the stunning Mosque of Muhammad Ali."
+    },
+    {
+      "time": "12:30",
+      "title": "Lunch Break",
+      "description": "Enjoy authentic Egyptian cuisine."
+    },
+    {
+      "time": "14:00",
+      "title": "Coptic Cairo",
+      "description": "Explore the Hanging Church, Ben Ezra Synagogue, and St. Sergius Church."
+    },
+    {
+      "time": "16:00",
+      "title": "Khan el-Khalili Bazaar",
+      "description": "Shop for spices, jewelry, and handcrafted souvenirs."
+    },
+    {
+      "time": "17:00",
+      "title": "Return to Hurghada",
+      "description": "Comfortable drive back to your hotel."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this tour suitable for children?",
+      "answer": "Yes, this tour is family-friendly and suitable for all ages. The walking is moderate."
+    },
+    {
+      "question": "Do I need to cover my shoulders and knees?",
+      "answer": "Yes, modest dress is required for the religious sites. We recommend a light scarf — your guide can lend one if needed."
+    },
+    {
+      "question": "How does this differ from the Pyramids tour?",
+      "answer": "This focuses on Cairo's Islamic and Christian heritage and the bazaar. It skips Giza entirely. Many travelers do both — pyramids one day, this on a return visit."
+    },
+    {
+      "question": "Can I take photos inside the churches?",
+      "answer": "Generally yes, without flash. Some chapels prohibit photography — your guide will tell you where."
+    },
+    {
+      "question": "Is lunch included for special diets?",
+      "answer": "Yes — vegetarian, vegan, gluten-free and halal can all be arranged. Let us know when you book."
+    },
+    {
+      "question": "What's the dress code at the bazaar?",
+      "answer": "No special dress code, but dress respectfully — Khan el-Khalili sits next to a major mosque. Avoid very short shorts."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/cairo-citadel.jpg",
+      "alt": "Mosque of Muhammad Ali at the Citadel",
+      "caption": "Mosque of Muhammad Ali, Saladin Citadel"
+    },
+    {
+      "src": "/images/cairo-overnight.jpg",
+      "alt": "Khan el-Khalili souvenirs"
+    },
+    {
+      "src": "/images/cairo-pyramids.jpg",
+      "alt": "Cairo skyline"
+    }
+  ],
+  "reviewIds": [
+    "t-nl-bart",
+    "t-fr-camille"
+  ],
+  "rating": 4.8,
+  "reviewCount": 142,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay"
+  ],
+  "badges": [
+    "family-friendly",
+    "private"
+  ],
+  "groupSizeMax": 7,
+  "languages": [
+    "English",
+    "German",
+    "Russian",
+    "Arabic"
+  ],
+  "relatedSlugs": [
+    "pyramids-museum-full-day",
+    "cairo-overnight"
+  ],
+  "seo": {
+    "metaTitle": "Citadel, Coptic Cairo & Khan el-Khalili — Cairo Day Trip",
+    "metaDescription": "Private Cairo tour from Hurghada focused on the Saladin Citadel, Coptic Cairo & Khan el-Khalili bazaar. Egyptologist guide, lunch & all fees from €75."
+  }
+}

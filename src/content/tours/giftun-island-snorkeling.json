@@ -1,0 +1,150 @@
+{
+  "id": "hurghada-giftun-snorkeling",
+  "name": "Giftun Island Snorkeling Trip",
+  "slug": "giftun-island-snorkeling",
+  "destination": "hurghada",
+  "duration": "Full Day — 8 hours",
+  "durationShort": "8h",
+  "durationHours": 8,
+  "price": 45,
+  "priceDisplay": "€45",
+  "image": "/images/hurghada-giftun.jpg",
+  "description": "Sail to the stunning Giftun Island National Park, snorkel among vibrant coral reefs, and relax on pristine white-sand beaches.",
+  "longDescription": "Giftun Island is the postcard you came to Hurghada for: white-sand beach, water in five different shades of turquoise, and reefs alive enough that you'll keep your snorkel in until your fingers wrinkle. Our boat is a comfortable mid-sized cruiser with shaded decks and a flat sun-deck — not a sardine-tin party boat. You stop at two reef sites with very different fish populations (one tame and shallow for first-timers, one deeper for confident swimmers), then anchor near the beach for lunch and free time. We're back at the marina by late afternoon, sun-tired and salty. If you want to dive instead of snorkel, our sister site dive-red.com handles that.",
+  "highlights": [
+    "Two snorkeling stops at different reef types",
+    "Long beach time at Giftun National Park",
+    "Lunch on board (Egyptian, fresh)",
+    "Comfortable mid-size boat — not a party boat",
+    "Suitable for non-swimmers (life jackets included)"
+  ],
+  "includes": [
+    "Boat cruise with sun deck",
+    "Snorkeling equipment (mask, snorkel, fins)",
+    "Professional marine guide",
+    "Lunch & soft drinks on board",
+    "Hotel pickup & dropoff",
+    "National park fees",
+    "Life jackets"
+  ],
+  "excludes": [
+    "Alcoholic drinks (bring your own or buy on board)",
+    "Underwater camera rental (€10 on-site)",
+    "Diving — see dive-red.com",
+    "Tips for crew"
+  ],
+  "itinerary": [
+    {
+      "time": "08:00",
+      "title": "Hotel Pickup",
+      "description": "Pickup from your Hurghada hotel."
+    },
+    {
+      "time": "09:00",
+      "title": "Boarding & Departure",
+      "description": "Board the boat and enjoy complimentary drinks."
+    },
+    {
+      "time": "10:00",
+      "title": "First Snorkeling Stop",
+      "description": "Swim among colorful coral reefs and tropical fish."
+    },
+    {
+      "time": "11:30",
+      "title": "Giftun Island Beach",
+      "description": "Relax on the pristine white-sand beach."
+    },
+    {
+      "time": "13:00",
+      "title": "Lunch on Board",
+      "description": "Freshly prepared Egyptian lunch with soft drinks."
+    },
+    {
+      "time": "14:00",
+      "title": "Second Snorkeling Stop",
+      "description": "Explore another stunning reef location."
+    },
+    {
+      "time": "16:00",
+      "title": "Return to Marina",
+      "description": "Relaxing cruise back to Hurghada."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to know how to swim?",
+      "answer": "No — life jackets are provided and our guides assist non-swimmers. Many first-time snorkelers do this trip every week."
+    },
+    {
+      "question": "Is snorkeling equipment included?",
+      "answer": "Yes — mask, snorkel, and fins are included. Prescription masks (-1.5 to -6 diopters) are available on request."
+    },
+    {
+      "question": "Can children join?",
+      "answer": "Yes — children from age 5 are welcome. Child rates apply for ages 5–11 (€25). Under 5 are free."
+    },
+    {
+      "question": "Are there toilets on the boat?",
+      "answer": "Yes, the boats have proper toilets and changing rooms."
+    },
+    {
+      "question": "What if I get seasick?",
+      "answer": "The Red Sea is calm in the Hurghada area — seasickness is rare. Bring tablets if you're cautious. The crew has ginger tea on board."
+    },
+    {
+      "question": "Can I dive instead of snorkel?",
+      "answer": "Yes — but for diving check our sister site dive-red.com. Mixing divers and snorkelers on the same trip works for certified divers but the boat schedule prioritizes snorkel."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/hurghada-giftun.jpg",
+      "alt": "Giftun Island white-sand beach",
+      "caption": "Giftun Island National Park"
+    },
+    {
+      "src": "/images/hurghada-dolphin.jpg",
+      "alt": "Snorkeling above coral reef"
+    },
+    {
+      "src": "/images/hurghada-parasailing.jpg",
+      "alt": "Boat anchored in turquoise water"
+    }
+  ],
+  "reviewIds": [
+    "t-de-thomas",
+    "t-uk-amelia",
+    "t-pl-anna"
+  ],
+  "rating": 4.8,
+  "reviewCount": 412,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay"
+  ],
+  "badges": [
+    "bestseller",
+    "family-friendly"
+  ],
+  "groupSizeMax": 30,
+  "languages": [
+    "English",
+    "German",
+    "Russian",
+    "Arabic"
+  ],
+  "relatedSlugs": [
+    "dolphin-house-speedboat",
+    "desert-safari-bedouin",
+    "parasailing-water-sports"
+  ],
+  "seo": {
+    "metaTitle": "Giftun Island Snorkeling Trip from Hurghada",
+    "metaDescription": "Day trip to Giftun Island National Park: two snorkeling stops, beach time, lunch on board. Family-friendly. Hotel pickup. From €45."
+  }
+}

@@ -1,0 +1,256 @@
+---
+import type { Locale } from '@utils/i18n';
+import { getTranslations, languages, type LanguageInfo } from '@utils/i18n';
+import { siteConfig } from '@data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const currentPath = Astro.url.pathname;
+const pathWithoutLocale = currentPath.replace(/^\/[a-z]{2}/, '') || '/';
+
+const tourSubmenu = [
+  { label: t.nav.cairo, href: `/${locale}/cairo/`, image: '/images/cairo-pyramids.jpg', desc: 'Pyramids, Museum & Bazaar' },
+  { label: t.nav.luxor, href: `/${locale}/luxor/`, image: '/images/luxor-temple.jpg', desc: 'Tombs, Temples & Balloon' },
+  { label: t.nav.hurghada, href: `/${locale}/hurghada/`, image: '/images/hurghada-giftun.jpg', desc: 'Snorkel, Desert & Dolphins' },
+];
+
+const navLinks = [
+  { label: t.nav.tours, key: 'tours', mega: tourSubmenu, href: `/${locale}/cairo/` },
+  { label: t.nav.transfers, href: `/${locale}/transfers/` },
+  { label: t.nav.guides, href: `/${locale}/guides/` },
+  { label: t.nav.reviews, href: `/${locale}/reviews/` },
+  { label: t.nav.faq, href: `/${locale}/faq/` },
+  { label: t.nav.about, href: `/${locale}/about/` },
+  { label: t.nav.contact, href: `/${locale}/contact/` },
+];
+
+const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`;
+
+const isActive = (href: string) =>
+  currentPath === href || currentPath === href.replace(/\/$/, '') || (href !== `/${locale}/` && currentPath.startsWith(href));
+---
+
+<header class="fixed top-0 left-0 right-0 z-[var(--z-header)] transition-shadow duration-300 border-b border-white/10 shadow-sm" style="background-color: var(--color-teal-950);" id="main-header">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-20 items-center justify-between lg:h-24">
+      {/* Logo */}
+      <a href={`/${locale}/`} class="flex items-center shrink-0 -my-2" aria-label={t.site.name}>
+        <img src="/images/logo.png" alt={t.site.name} class="h-16 lg:h-20 w-auto" />
+      </a>
+
+      {/* Desktop Nav */}
+      <nav class="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+        {navLinks.map((link) => {
+          const active = isActive(link.href);
+          if (link.mega) {
+            return (
+              <div class="relative group">
+                <button
+                  type="button"
+                  class={`inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm transition-colors ${active ? 'text-silver-100 bg-white/10' : 'text-silver-200 hover:text-silver-100 hover:bg-white/8'}`}
+                  style="font-family: var(--font-display); font-weight: 600;"
+                >
+                  {link.label}
+                  <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div class="absolute start-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                  <div class="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-modal)] border border-gray-100 p-3 w-[640px] grid grid-cols-3 gap-3">
+                    {link.mega.map((sub) => (
+                      <a href={sub.href} class="group/sub block rounded-[var(--radius-md)] overflow-hidden hover:shadow-[var(--shadow-card-hover)] transition-shadow">
+                        <div class="relative aspect-[4/3] overflow-hidden">
+                          <img src={sub.image} alt={sub.label} class="w-full h-full object-cover group-hover/sub:scale-105 transition-transform duration-500" loading="lazy" />
+                          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                          <span class="absolute bottom-2 start-3 text-white font-bold">{sub.label}</span>
+                        </div>
+                        <p class="px-3 py-2 text-xs text-text-secondary">{sub.desc}</p>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          }
+          return (
+            <a
+              href={link.href}
+              class={`px-3 py-2 rounded-md text-sm transition-colors ${active ? 'text-silver-100 bg-white/10' : 'text-silver-200 hover:text-silver-100 hover:bg-white/8'}`}
+              style="font-family: var(--font-display); font-weight: 600;"
+              aria-current={active ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      {/* Right side */}
+      <div class="flex items-center gap-3">
+        {/* Language Switcher */}
+        <div class="hidden lg:block relative group">
+          <button
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-silver-200 hover:text-silver-100 hover:bg-white/8 transition-colors"
+            style="font-family: var(--font-display); font-weight: 600;"
+            aria-haspopup="true"
+            aria-label="Select language"
+          >
+            <span class="text-base">
+              {languages.find((l: LanguageInfo) => l.code === locale)?.flag}
+            </span>
+            <span class="uppercase text-xs font-semibold">{locale}</span>
+            <svg class="w-4 h-4 text-silver-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="absolute end-0 top-full mt-1 w-44 bg-white rounded-[var(--radius-md)] shadow-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-1">
+            {languages.map((lang: LanguageInfo) => (
+              <a
+                href={`/${lang.code}${pathWithoutLocale}`}
+                class={`flex items-center gap-2 px-4 py-2.5 text-sm transition-colors ${lang.code === locale ? 'text-brand-red bg-brand-red/5 font-medium' : 'text-text-primary hover:bg-gray-50'}`}
+                hreflang={lang.code}
+              >
+                <span class="text-base">{lang.flag}</span>
+                <span>{lang.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Booking CTA — silver pill on teal header (theme-matched WhatsApp) */}
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex btn btn-sm"
+          style="background-color: var(--color-silver-100); color: var(--color-teal-950); font-weight: 700;"
+        >
+          <svg class="w-4 h-4" style="color: var(--color-teal-900);" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          <span>{t.nav.book}</span>
+        </a>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          class="lg:hidden p-2 rounded-md text-silver-100 hover:bg-white/8 transition-colors"
+          aria-label="Open menu"
+          aria-expanded="false"
+          id="mobile-menu-btn"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" id="menu-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" id="close-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {/* Mobile menu */}
+  <div class="lg:hidden hidden border-t border-white/10 max-h-[80vh] overflow-y-auto" style="background-color: rgba(15, 42, 51, 0.98);" id="mobile-menu">
+    <div class="px-4 py-3 space-y-1">
+      {navLinks.map((link) => {
+        const active = isActive(link.href);
+        if (link.mega) {
+          return (
+            <details class="group/details">
+              <summary class={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm cursor-pointer transition-colors ${active ? 'text-silver-100 bg-white/10' : 'text-silver-200 hover:bg-white/8 hover:text-silver-100'}`} style="font-family: var(--font-display); font-weight: 600;">
+                <span>{link.label}</span>
+                <svg class="w-4 h-4 transition-transform group-open/details:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div class="ms-3 mt-1 space-y-1 pb-2">
+                {link.mega.map((sub) => (
+                  <a href={sub.href} class="block px-3 py-2 rounded-md text-sm text-silver-300 hover:text-silver-100 hover:bg-white/8 transition-colors">
+                    {sub.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          );
+        }
+        return (
+          <a
+            href={link.href}
+            class={`block px-3 py-2.5 rounded-md text-sm transition-colors ${active ? 'text-silver-100 bg-white/10' : 'text-silver-200 hover:bg-white/8 hover:text-silver-100'}`}
+            style="font-family: var(--font-display); font-weight: 600;"
+          >
+            {link.label}
+          </a>
+        );
+      })}
+
+      {/* Language switcher */}
+      <div class="pt-3 mt-3 border-t border-white/10">
+        <p class="px-3 eyebrow eyebrow-on-deep mb-2">Language</p>
+        <div class="grid grid-cols-2 gap-1">
+          {languages.map((lang: LanguageInfo) => (
+            <a
+              href={`/${lang.code}${pathWithoutLocale}`}
+              class={`flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${lang.code === locale ? 'text-silver-100 bg-white/10' : 'text-silver-200 hover:bg-white/8 hover:text-silver-100'}`}
+              style="font-family: var(--font-display); font-weight: 600;"
+            >
+              <span>{lang.flag}</span>
+              <span>{lang.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Mobile WhatsApp CTA */}
+      <div class="pt-3 mt-3 border-t border-white/10">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn w-full"
+          style="background-color: var(--color-silver-100); color: var(--color-teal-950); font-weight: 700;"
+        >
+          <svg class="w-5 h-5" style="color: var(--color-teal-900);" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          {t.nav.book}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+{/* Spacer for fixed header */}
+<div class="h-20 lg:h-24"></div>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  if (menuBtn && mobileMenu && menuIcon && closeIcon) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  }
+
+  const header = document.getElementById('main-header');
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) header.classList.add('shadow-md');
+      else header.classList.remove('shadow-md');
+    });
+  }
+</script>

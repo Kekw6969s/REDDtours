@@ -1,0 +1,35 @@
+---
+import type { Locale } from '@utils/i18n';
+import { getTranslations } from '@utils/i18n';
+
+interface Props {
+  locale: Locale;
+  size?: 'sm' | 'md';
+  variant?: 'badge' | 'inline';
+}
+
+const { locale, size = 'sm', variant = 'badge' } = Astro.props;
+const t = getTranslations(locale);
+
+const sizeClasses = size === 'md' ? 'text-sm py-1.5 px-3' : 'text-xs py-1 px-2.5';
+const iconSize = size === 'md' ? 'w-4 h-4' : 'w-3.5 h-3.5';
+---
+
+{variant === 'badge' ? (
+  <span
+    class={`badge badge-cancel ${size === 'sm' ? 'badge-sm' : ''}`}
+    title={t.tours.freeCancellationDesc}
+  >
+    <svg class={iconSize} fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    {t.tours.freeCancellation}
+  </span>
+) : (
+  <span class="inline-flex items-center gap-2 text-sm text-teal-700">
+    <svg class="w-4 h-4" style="color: var(--color-success);" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    {t.tours.freeCancellationDesc}
+  </span>
+)}

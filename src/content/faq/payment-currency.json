@@ -1,0 +1,7 @@
+{
+  "id": "payment-currency",
+  "question": "What currency are your prices in?",
+  "answer": "All prices on this site are in Euros (€). On the day, you can pay in EUR, USD, or GBP at the bank rate, or in Egyptian Pounds at the day's exchange rate.",
+  "category": "payment",
+  "order": 2
+}

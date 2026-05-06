@@ -1,0 +1,99 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import FAQAccordion from '@components/FAQAccordion.astro';
+import CTABanner from '@components/CTABanner.astro';
+import { getTranslations, locales } from '@utils/i18n';
+import { getCollection } from 'astro:content';
+import type { Locale } from '@utils/i18n';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const locale = lang as Locale;
+const t = getTranslations(locale);
+
+const faqEntries = await getCollection('faq', (e) => !e.data.category.startsWith('tour:'));
+
+const categoryOrder: Array<keyof typeof t.faq.categories> = [
+  'booking',
+  'payment',
+  'cancellation',
+  'tours',
+  'transfers',
+  'general',
+];
+
+const grouped = categoryOrder.map((cat) => ({
+  key: cat,
+  label: t.faq.categories[cat],
+  items: faqEntries
+    .filter((e) => e.data.category === cat)
+    .map((e) => e.data)
+    .sort((a, b) => a.order - b.order),
+})).filter((g) => g.items.length > 0);
+
+// FAQPage JSON-LD
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((e) => ({
+    '@type': 'Question',
+    name: e.data.question,
+    acceptedAnswer: { '@type': 'Answer', text: e.data.answer },
+  })),
+};
+
+const breadcrumbs = [
+  { label: t.breadcrumbs.home, href: `/${locale}/` },
+  { label: t.nav.faq },
+];
+---
+
+<Layout
+  locale={locale}
+  title={t.faq.title}
+  description="Frequently asked questions about REDtour: booking, payment, cancellation, tours from Hurghada, transfers, and general travel tips for Egypt."
+>
+  <section class="bg-brand-navy py-16 lg:py-20 -mt-20 lg:-mt-24 relative">
+    <div class="absolute inset-0 opacity-10">
+      <img src="/images/hero-home.jpg" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-20 lg:pt-24">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="mt-4 text-4xl lg:text-5xl font-extrabold text-white mb-3">{t.faq.title}</h1>
+      <p class="text-lg text-white/80 max-w-2xl">{t.faq.subtitle}</p>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-bg-primary">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
+      {/* Category nav */}
+      <nav aria-label="FAQ categories" class="flex flex-wrap gap-2">
+        {grouped.map((g) => (
+          <a href={`#cat-${g.key}`} class="inline-flex items-center px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-semibold text-text-primary hover:border-brand-red hover:text-brand-red transition-colors">
+            {g.label}
+          </a>
+        ))}
+      </nav>
+
+      {grouped.map((g) => (
+        <section id={`cat-${g.key}`} class="scroll-mt-24">
+          <header class="mb-5 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-red/10 text-brand-red flex items-center justify-center text-sm font-bold">
+              {g.items.length}
+            </span>
+            <h2 class="text-2xl font-extrabold text-text-primary">{g.label}</h2>
+          </header>
+          <FAQAccordion items={g.items} />
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <CTABanner locale={locale} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline></script>
+</Layout>

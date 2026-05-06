@@ -1,0 +1,7 @@
+{
+  "id": "booking-changes",
+  "question": "Can I change the date after booking?",
+  "answer": "Yes. Free changes up to 24h before the tour. Within 24h we'll do our best — sometimes the change is free, sometimes there's a small fee from a third party (balloon operator, hotel) we have to pass through.",
+  "category": "booking",
+  "order": 4
+}

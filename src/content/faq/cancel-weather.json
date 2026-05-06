@@ -1,0 +1,7 @@
+{
+  "id": "cancel-weather",
+  "question": "What if the weather forces a cancellation?",
+  "answer": "For boat trips, we cancel if the wind exceeds safe thresholds (rare, but it happens) — full refund or reschedule. For balloon flights: similar, with a partial refund (€70 balloon portion) and continuation of the ground tour. For desert/land tours: we don't usually cancel for rain (it's Egypt — rain is short).",
+  "category": "cancellation",
+  "order": 2
+}

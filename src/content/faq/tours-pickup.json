@@ -1,0 +1,7 @@
+{
+  "id": "tours-pickup",
+  "question": "Where do you pick up from?",
+  "answer": "All Hurghada hotels, Sahl Hasheesh, Makadi Bay, Soma Bay, El Gouna, and Marsa Alam (some tours). If you're at an Airbnb or apartment outside these zones, let us know — usually we can still pick up, sometimes with a small surcharge.",
+  "category": "tours",
+  "order": 1
+}

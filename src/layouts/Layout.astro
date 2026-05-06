@@ -1,0 +1,119 @@
+---
+import '@styles/global.css';
+import type { Locale } from '@utils/i18n';
+import { getTranslations, isRTL } from '@utils/i18n';
+import { siteConfig } from '@data/site';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import WhatsAppFAB from '@components/WhatsAppFAB.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale: Locale;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, locale, ogImage, noindex } = Astro.props;
+const t = getTranslations(locale);
+const rtl = isRTL(locale);
+
+const pageTitle = title ? siteConfig.meta.titleTemplate.replace('%s', title) : siteConfig.meta.defaultTitle;
+const pageDesc = description || siteConfig.meta.defaultDescription;
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
+---
+
+<!doctype html>
+<html lang={locale} dir={rtl ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Hreflang tags -->
+    <link rel="alternate" hreflang="en" href={new URL(`/en${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`, siteConfig.url).toString()} />
+    <link rel="alternate" hreflang="ar" href={new URL(`/ar${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`, siteConfig.url).toString()} />
+    <link rel="alternate" hreflang="de" href={new URL(`/de${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`, siteConfig.url).toString()} />
+    <link rel="alternate" hreflang="ru" href={new URL(`/ru${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`, siteConfig.url).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(`/en${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`, siteConfig.url).toString()} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={new URL(ogImage || siteConfig.meta.ogImage, siteConfig.url).toString()} />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={pageTitle} />
+    <meta property="twitter:description" content={pageDesc} />
+    <meta property="twitter:image" content={new URL(ogImage || siteConfig.meta.ogImage, siteConfig.url).toString()} />
+
+    <!-- Fonts: Cairo for Arabic kept via Google CDN; Latin (Manrope/Space Grotesk/Fraunces) self-hosted via @fontsource-variable in global.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Schema.org LocalBusiness -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'TravelAgency',
+      name: siteConfig.name,
+      description: siteConfig.tagline,
+      url: siteConfig.url,
+      telephone: siteConfig.phone,
+      email: siteConfig.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Hurghada',
+        addressRegion: 'Red Sea Governorate',
+        addressCountry: 'EG',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: siteConfig.office.lat,
+        longitude: siteConfig.office.lng,
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '07:00',
+          closes: '22:00',
+        },
+      ],
+      sameAs: [
+        siteConfig.social.instagram,
+        siteConfig.social.facebook,
+      ],
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: siteConfig.google.rating,
+        reviewCount: siteConfig.google.reviewCount,
+      },
+      priceRange: '$$',
+    })} />
+  </head>
+
+  <body class="min-h-screen bg-bg-primary antialiased">
+    <Header locale={locale} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <WhatsAppFAB locale={locale} />
+  </body>
+</html>

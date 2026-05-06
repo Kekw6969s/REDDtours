@@ -1,0 +1,146 @@
+{
+  "id": "hurghada-desert-safari",
+  "name": "Desert Safari & Bedouin Dinner",
+  "slug": "desert-safari-bedouin",
+  "destination": "hurghada",
+  "duration": "Half Day — 5 hours",
+  "durationShort": "5h",
+  "durationHours": 5,
+  "price": 55,
+  "priceDisplay": "€55",
+  "image": "/images/hurghada-desert.jpg",
+  "description": "Experience the magic of the Eastern Desert with a quad bike ride, camel trek, traditional Bedouin dinner, and stargazing.",
+  "longDescription": "By late afternoon Hurghada's beach gets quiet and the desert just outside the town starts to glow. We pick you up around 14:00 and drive 30 minutes inland into the Eastern Desert. The afternoon is loud and dusty — quad bikes for 45 minutes through the dunes, then camels at a slower pace into a Bedouin camp. The evening is the opposite: tea, herbs, a charcoal-grilled traditional dinner, then sunset over the dunes. After dark we set up the telescope (Jupiter and Saturn are visible most of the year) and you can lie on the rugs and watch the stars in a sky with zero light pollution. Back at your hotel by 21:00.",
+  "highlights": [
+    "45 minutes on a quad bike through the dunes",
+    "Slow camel ride into a Bedouin camp",
+    "Traditional dinner cooked over charcoal",
+    "Sunset over the desert",
+    "Stargazing through a telescope (light-free skies)"
+  ],
+  "includes": [
+    "Quad bike ride (45 min)",
+    "Camel trek (~20 min)",
+    "Bedouin village visit",
+    "Traditional dinner",
+    "Stargazing with telescope",
+    "Hotel pickup & dropoff",
+    "Tea, water & soft drinks"
+  ],
+  "excludes": [
+    "Alcoholic drinks (none available — Bedouin camp)",
+    "Camera/GoPro rental",
+    "Tips for guides",
+    "Solo quad upgrade (+€10)"
+  ],
+  "itinerary": [
+    {
+      "time": "14:00",
+      "title": "Hotel Pickup",
+      "description": "Afternoon pickup from your hotel."
+    },
+    {
+      "time": "15:00",
+      "title": "Quad Bike Adventure",
+      "description": "Ride through the desert dunes on a powerful quad bike."
+    },
+    {
+      "time": "16:00",
+      "title": "Camel Trek",
+      "description": "Experience traditional desert transport on camelback."
+    },
+    {
+      "time": "17:00",
+      "title": "Bedouin Village",
+      "description": "Learn about Bedouin culture and enjoy herbal tea."
+    },
+    {
+      "time": "18:30",
+      "title": "Sunset & Dinner",
+      "description": "Watch the sunset over the desert while enjoying a traditional Bedouin dinner."
+    },
+    {
+      "time": "19:30",
+      "title": "Stargazing",
+      "description": "Marvel at the crystal-clear desert sky through our telescope."
+    },
+    {
+      "time": "20:30",
+      "title": "Return to Hotel",
+      "description": "Drive back to your Hurghada hotel."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the quad bike safe for beginners?",
+      "answer": "Yes — full instruction is provided and our guides accompany you throughout. Speeds are limited. Helmets are mandatory."
+    },
+    {
+      "question": "What should I wear?",
+      "answer": "Comfortable clothes you don't mind getting dusty. Closed-toe shoes mandatory for the quad bike. Bring a light jacket — the desert cools down fast after sunset."
+    },
+    {
+      "question": "Is dinner vegetarian-friendly?",
+      "answer": "Yes — vegetarian and vegan options. Let us know one day before."
+    },
+    {
+      "question": "Can children ride the quad alone?",
+      "answer": "Drivers must be 14+. Younger kids ride pillion (passenger) with their parent."
+    },
+    {
+      "question": "Is it safe for pregnant women?",
+      "answer": "Camel and dinner yes. Quad bike no — too jolting."
+    },
+    {
+      "question": "What if it rains?",
+      "answer": "Hurghada gets ~5 days of rain a year. If a storm cancels the trip, we reschedule or refund. Light wind doesn't cancel."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/hurghada-desert.jpg",
+      "alt": "Quad bikes in the Eastern Desert at sunset"
+    },
+    {
+      "src": "/images/hurghada-giftun.jpg",
+      "alt": "Bedouin camp at sunset"
+    },
+    {
+      "src": "/images/hurghada-dolphin.jpg",
+      "alt": "Stars over the desert"
+    }
+  ],
+  "reviewIds": [
+    "t-fr-camille",
+    "t-pl-anna"
+  ],
+  "rating": 4.7,
+  "reviewCount": 234,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna",
+    "Soma Bay"
+  ],
+  "badges": [
+    "family-friendly"
+  ],
+  "groupSizeMax": 12,
+  "languages": [
+    "English",
+    "German",
+    "Russian"
+  ],
+  "relatedSlugs": [
+    "giftun-island-snorkeling",
+    "dolphin-house-speedboat",
+    "parasailing-water-sports"
+  ],
+  "seo": {
+    "metaTitle": "Desert Safari from Hurghada — Quads, Camels, Bedouin Dinner",
+    "metaDescription": "Afternoon-to-night safari in Hurghada's Eastern Desert: quad bikes, camels, Bedouin dinner & stargazing. Hotel pickup. From €55."
+  }
+}

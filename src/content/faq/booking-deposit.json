@@ -1,0 +1,7 @@
+{
+  "id": "booking-deposit",
+  "question": "Do I need to pay a deposit to confirm?",
+  "answer": "For day tours from Hurghada (€45–€175 range) we don't take a deposit — you pay cash on the day. For overnight tours and Cairo trips we ask for a 20% deposit, payable by bank transfer or PayPal once we confirm availability.",
+  "category": "booking",
+  "order": 2
+}

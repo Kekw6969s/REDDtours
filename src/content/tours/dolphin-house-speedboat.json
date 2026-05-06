@@ -1,0 +1,136 @@
+{
+  "id": "hurghada-dolphin-house",
+  "name": "Dolphin House Speedboat Trip",
+  "slug": "dolphin-house-speedboat",
+  "destination": "hurghada",
+  "duration": "Half Day — 4 hours",
+  "durationShort": "4h",
+  "durationHours": 4,
+  "price": 65,
+  "priceDisplay": "€65",
+  "image": "/images/hurghada-dolphin.jpg",
+  "description": "Speed out to Dolphin House, one of the Red Sea's best dolphin spotting locations, with multiple snorkeling stops along the way.",
+  "longDescription": "Dolphin House (Sha'ab el Erg) is a horseshoe-shaped reef about an hour offshore where wild spinner dolphins come to rest most mornings. Speedboat means you skip the slow cruise and arrive while the pod is still active — fast and a little bumpy on the way out, calm on the way back. We stop at two snorkeling sites that are different from the Giftun route — better for slightly more confident swimmers. Sightings of the dolphins are not guaranteed (they're wild) but our success rate hovers around 90%. Even on the rare miss, the snorkeling alone is worth it.",
+  "highlights": [
+    "Wild spinner dolphins at Sha'ab el Erg reef",
+    "Speedboat — faster, less crowded than cruisers",
+    "Two reef snorkeling stops",
+    "Half-day format — leaves your afternoon free"
+  ],
+  "includes": [
+    "Speedboat ride",
+    "Snorkeling equipment",
+    "Professional marine guide",
+    "Soft drinks & snacks",
+    "Hotel pickup & dropoff",
+    "Marine park fees"
+  ],
+  "excludes": [
+    "Lunch (half-day trip — eat after)",
+    "Alcoholic drinks",
+    "Tips for crew",
+    "Underwater camera rental"
+  ],
+  "itinerary": [
+    {
+      "time": "08:30",
+      "title": "Hotel Pickup",
+      "description": "Morning pickup from your Hurghada hotel."
+    },
+    {
+      "time": "09:30",
+      "title": "Speedboat Departure",
+      "description": "Fast and exciting ride to Dolphin House."
+    },
+    {
+      "time": "10:00",
+      "title": "Dolphin Watching",
+      "description": "Observe wild spinner dolphins in their natural habitat."
+    },
+    {
+      "time": "11:00",
+      "title": "Snorkeling Stop 1",
+      "description": "Explore a vibrant coral garden."
+    },
+    {
+      "time": "12:00",
+      "title": "Snorkeling Stop 2",
+      "description": "Second reef location with diverse marine life."
+    },
+    {
+      "time": "13:00",
+      "title": "Return to Marina",
+      "description": "Speedboat ride back to Hurghada."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are dolphins guaranteed?",
+      "answer": "Dolphins are wild — sightings are never guaranteed. Our 12-month success rate is 89%. Mornings (when we go) are the most reliable window."
+    },
+    {
+      "question": "Is the speedboat safe for pregnant women?",
+      "answer": "We don't recommend it for pregnant women or anyone with back problems — speedboats slap waves. The slower Giftun cruise is a better fit."
+    },
+    {
+      "question": "Can I swim with the dolphins?",
+      "answer": "Egyptian regulations don't allow chasing dolphins. We watch and snorkel from a respectful distance — the dolphins often come close on their own terms."
+    },
+    {
+      "question": "Can I bring my underwater camera?",
+      "answer": "Yes — bring it. GoPros are great. Avoid big DSLRs without housings — splash zones are real."
+    },
+    {
+      "question": "What happens if dolphins aren't seen?",
+      "answer": "We don't refund the trip if dolphins don't show — it's a wild-animal trip, and the snorkeling itself is the value. We do extend snorkel time."
+    },
+    {
+      "question": "Suitable for kids?",
+      "answer": "8 and up is comfortable. Younger kids may find the speedboat too bumpy."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/hurghada-dolphin.jpg",
+      "alt": "Dolphins playing near a snorkeling boat"
+    },
+    {
+      "src": "/images/hurghada-giftun.jpg",
+      "alt": "Coral reef in turquoise water"
+    },
+    {
+      "src": "/images/hurghada-parasailing.jpg",
+      "alt": "Speedboat on the Red Sea"
+    }
+  ],
+  "reviewIds": [
+    "t-nl-bart",
+    "t-jp-yuki"
+  ],
+  "rating": 4.7,
+  "reviewCount": 198,
+  "freeCancellation": true,
+  "hotelPickup": true,
+  "pickupLocations": [
+    "Hurghada",
+    "Sahl Hasheesh",
+    "Makadi Bay",
+    "El Gouna"
+  ],
+  "badges": [],
+  "groupSizeMax": 12,
+  "languages": [
+    "English",
+    "German",
+    "Russian"
+  ],
+  "relatedSlugs": [
+    "giftun-island-snorkeling",
+    "parasailing-water-sports",
+    "desert-safari-bedouin"
+  ],
+  "seo": {
+    "metaTitle": "Dolphin House Speedboat from Hurghada",
+    "metaDescription": "Speedboat trip to Dolphin House (Sha'ab el Erg) for wild dolphins + 2 snorkeling stops. Half-day. Hotel pickup. From €65."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "payment-tipping",
+  "question": "Are tips expected?",
+  "answer": "Tips are appreciated but not required. Customary range: €5–€10 per person per day for the guide, €5 for the driver. For boat crews, €2–€5 per person. Hotel housekeeping: a few euros. Restaurants: 10% if service charge isn't already included.",
+  "category": "payment",
+  "order": 3
+}

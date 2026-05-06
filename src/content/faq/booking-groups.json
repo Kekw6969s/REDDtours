@@ -1,0 +1,7 @@
+{
+  "id": "booking-groups",
+  "question": "Do you do groups bigger than 7?",
+  "answer": "Yes — we have minibuses for up to 14 and bus options above that. Group rates are negotiable and almost always cheaper per-person. Message us with your numbers and we'll quote.",
+  "category": "booking",
+  "order": 5
+}
