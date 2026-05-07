@@ -78,13 +78,16 @@ const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURI
 
 <Layout locale={locale} title={t.site.name} description={t.site.description}>
   {/* Hero */}
-  <section class="relative min-h-[88vh] flex items-center justify-center overflow-hidden -mt-20 lg:-mt-24">
+  <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden -mt-16 lg:-mt-20">
     <div class="absolute inset-0">
-      <img src="/images/hero-home.jpg" alt="Egypt Pyramids" class="w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/90 via-brand-navy/55 to-brand-navy/85"></div>
+      <img src="/images/hero-home.jpg" alt="Egypt Pyramids" class="w-full h-full object-cover scale-[1.02]" style="object-position: center 40%;" />
+      {/* Cinematic 3-stop gradient: top fade for header legibility, vignette mid, deep bottom for text contrast + section transition */}
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(15,42,51,0.78) 0%, rgba(15,42,51,0.30) 28%, rgba(15,42,51,0.45) 60%, rgba(15,42,51,0.92) 100%);"></div>
+      {/* Side vignette — magazine cover feel */}
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, transparent 50%, rgba(15,42,51,0.45) 100%);"></div>
     </div>
 
-    <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center pt-24 pb-16">
+    <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center pt-24 pb-20">
       <div class="mb-7">
         <TrustStrip locale={locale} variant="hero" />
       </div>

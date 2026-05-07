@@ -37,10 +37,10 @@ const isActive = (href: string) =>
 
 <header class="fixed top-0 left-0 right-0 z-[var(--z-header)] transition-shadow duration-300 border-b border-white/10 shadow-sm" style="background-color: var(--color-teal-950);" id="main-header">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-20 items-center justify-between lg:h-24">
+    <div class="flex h-16 items-center justify-between lg:h-20">
       {/* Logo */}
-      <a href={`/${locale}/`} class="flex items-center shrink-0 -my-2" aria-label={t.site.name}>
-        <img src="/images/logo.png" alt={t.site.name} class="h-16 lg:h-20 w-auto" />
+      <a href={`/${locale}/`} class="flex items-center shrink-0" aria-label={t.site.name}>
+        <img src="/images/logo.png" alt={t.site.name} class="h-12 lg:h-14 w-auto" />
       </a>
 
       {/* Desktop Nav */}
@@ -228,7 +228,7 @@ const isActive = (href: string) =>
 </header>
 
 {/* Spacer for fixed header */}
-<div class="h-20 lg:h-24"></div>
+<div class="h-16 lg:h-20"></div>
 
 <script>
   const menuBtn = document.getElementById('mobile-menu-btn');

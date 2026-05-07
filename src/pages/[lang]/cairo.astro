@@ -38,10 +38,11 @@ const breadcrumbs = [
   ogImage="/images/cairo-pyramids.jpg"
 >
   {/* Hero */}
-  <section class="relative h-[60vh] min-h-[420px] flex items-end overflow-hidden -mt-20 lg:-mt-24">
+  <section class="relative h-[78vh] min-h-[560px] flex items-end overflow-hidden -mt-16 lg:-mt-20">
     <div class="absolute inset-0">
       <img src="/images/cairo-pyramids.jpg" alt="Cairo Pyramids" class="w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/60 via-brand-navy/40 to-brand-navy/85"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(15,42,51,0.55) 0%, rgba(15,42,51,0.20) 35%, rgba(15,42,51,0.55) 70%, rgba(15,42,51,0.95) 100%);"></div>
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, transparent 55%, rgba(15,42,51,0.40) 100%);"></div>
     </div>
     <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 pb-12 w-full">
       <Breadcrumbs items={breadcrumbs} />
